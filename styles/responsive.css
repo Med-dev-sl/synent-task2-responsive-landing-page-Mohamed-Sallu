@@ -1,0 +1,171 @@
+@media (max-width: 760px) {
+  .site-header {
+    height: 70px;
+    padding: 0 6%;
+  }
+
+  .main-nav {
+    gap: 18px;
+    font-size: 10px;
+  }
+
+  .main-nav a:first-child {
+    display: none;
+  }
+
+  .header-cta {
+    padding: 10px 12px;
+    font-size: 10px;
+  }
+
+  .hero {
+    min-height: min(680px, calc(100svh - 70px));
+  }
+
+  .hero-image {
+    left: 0;
+    width: 100%;
+    object-position: left 35%;
+  }
+
+  .hero-shade {
+    background: linear-gradient(90deg, rgb(24 22 20 / 72%), rgb(24 22 20 / 22%)),
+      linear-gradient(0deg, rgb(21 20 18 / 35%), transparent 45%);
+  }
+
+  .hero-content {
+    align-self: flex-end;
+    width: 84%;
+    margin: 0 8% 65px;
+  }
+
+  .hero h1 {
+    font-size: clamp(54px, 11vw, 78px);
+  }
+
+  .hero-caption {
+    right: 6%;
+    bottom: 25px;
+    gap: 9px;
+    font-size: 7px;
+  }
+
+  .hero-scroll {
+    left: 6%;
+    bottom: 25px;
+    font-size: 7px;
+  }
+
+  .section-wrap {
+    width: 86%;
+  }
+
+  .intro {
+    padding: 77px 0 82px;
+  }
+
+  .services {
+    padding-bottom: 82px;
+  }
+
+  .section-heading {
+    display: block;
+    margin-bottom: 27px;
+  }
+
+  .section-heading > p {
+    margin: 12px 0 0;
+  }
+
+  .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .service-card {
+    min-height: 220px;
+    padding: 22px 18px;
+    border-bottom: 1px solid #dedbd4;
+  }
+
+  .service-card:nth-child(odd) {
+    border-left: 1px solid #dedbd4;
+  }
+
+  .service-card:nth-child(even) {
+    border-right: 1px solid #dedbd4;
+  }
+
+  .service-card:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .site-footer {
+    padding: 25px 7%;
+    flex-wrap: wrap;
+  }
+
+  .site-footer > p {
+    order: 2;
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 440px) {
+  .main-nav {
+    gap: 12px;
+  }
+
+  .header-cta {
+    border: 0;
+    padding: 8px 0 8px 6px;
+  }
+
+  .hero-content {
+    width: 84%;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .hero-copy {
+    max-width: 320px;
+    font-size: 12px;
+  }
+
+  .hero-caption span:last-child {
+    display: none;
+  }
+
+  .desktop-break {
+    display: none;
+  }
+
+  .intro h2 {
+    font-size: 39px;
+  }
+
+  .service-card {
+    padding: 19px 14px;
+  }
+
+  .service-card h3 {
+    font-size: 19px;
+  }
+
+  .contact {
+    min-height: 340px;
+  }
+
+  .contact h2 {
+    font-size: 40px;
+  }
+
+  .button {
+    font-size: 9px;
+  }
+
+  .footer-links {
+    gap: 12px;
+  }
+}

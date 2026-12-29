@@ -1,0 +1,44 @@
+.contact {
+  min-height: 375px;
+  display: grid;
+  place-items: center;
+  padding: 70px 7%;
+  background: #302d28;
+  color: white;
+  text-align: center;
+}
+
+.contact-inner {
+  animation: section-arrive 800ms 120ms both;
+}
+
+.contact .eyebrow {
+  margin-bottom: 21px;
+}
+
+.contact h2 {
+  margin-bottom: 27px;
+  font: 500 clamp(37px, 5vw, 59px)/1.12 var(--serif);
+  letter-spacing: -1.8px;
+}
+
+.contact-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.contact h2 em {
+  color: #d2b88f;
+}
+
+.button-outline {
+  border: 1px solid #948a7b;
+  color: white;
+}
+
+.button-outline:hover {
+  background: var(--paper);
+  color: var(--ink);
+}

@@ -1,0 +1,36 @@
+.intro {
+  padding: 105px 0 112px;
+  text-align: center;
+  animation: section-arrive 800ms 200ms both;
+}
+
+.intro h2,
+.section-heading h2 {
+  margin-bottom: 18px;
+  font: 500 clamp(36px, 4.2vw, 54px)/1.17 var(--serif);
+  letter-spacing: -1.5px;
+}
+
+.intro h2 em,
+.section-heading h2 em {
+  color: #a98d65;
+}
+
+.intro-copy {
+  max-width: 575px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+@keyframes section-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
