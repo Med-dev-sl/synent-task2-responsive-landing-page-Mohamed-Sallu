@@ -22,7 +22,7 @@
 
 .intro h2 em,
 .section-heading h2 em {
-  color: #a98d65;
+  color: var(--accent-ink);
 }
 
 .intro-copy {

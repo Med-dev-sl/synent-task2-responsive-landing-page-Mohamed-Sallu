@@ -34,8 +34,8 @@
 .service-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid #dedbd4;
-  border-bottom: 1px solid #dedbd4;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 /* Cards rise in with a short stagger on page load */
@@ -43,9 +43,11 @@
   min-height: 238px;
   position: relative;
   padding: 26px 23px 24px;
-  border-right: 1px solid #dedbd4;
+  border-right: 1px solid var(--line);
   animation: section-arrive 650ms both;
-  transition: background-color 220ms ease, transform 220ms ease;
+  transition:
+    background-color 220ms ease,
+    transform 220ms ease;
 }
 
 .service-card:nth-child(1) {
@@ -67,15 +69,15 @@
 .service-card:hover {
   z-index: 1;
   transform: translateY(-6px);
-  background-color: #efebe3;
+  background-color: var(--paper-deep);
 }
 
 .service-card:first-child {
-  border-left: 1px solid #dedbd4;
+  border-left: 1px solid var(--line);
 }
 
 .service-number {
-  color: #a78e69;
+  color: var(--accent-ink);
   font-size: 9px;
   letter-spacing: 1px;
 }
@@ -83,7 +85,7 @@
 .service-icon {
   height: 45px;
   margin-top: 13px;
-  color: #a78e69;
+  color: var(--accent-ink);
   font: 27px/1 var(--serif);
   transition: transform 220ms ease;
 }
@@ -113,7 +115,7 @@
 
 .service-card a span {
   margin-left: 7px;
-  color: #a78e69;
+  color: var(--accent-ink);
   transition: margin-left 180ms ease;
 }
 

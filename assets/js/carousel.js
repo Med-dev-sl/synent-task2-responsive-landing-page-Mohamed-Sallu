@@ -60,9 +60,7 @@
   /* ---------- Configuration ---------- */
   // Omitted → 5600 ms. "0" (or a negative number) disables autoplay.
   const configuredAutoplay = Number.parseInt(root.dataset.autoplay, 10);
-  const autoplayMs = Number.isFinite(configuredAutoplay)
-    ? Math.max(configuredAutoplay, 0)
-    : 5600;
+  const autoplayMs = Number.isFinite(configuredAutoplay) ? Math.max(configuredAutoplay, 0) : 5600;
 
   const DRAG_START_PX = 8; // movement required before a press becomes a drag
   const SWIPE_RATIO = 0.08; // fraction of stage width needed to change slide
@@ -300,7 +298,7 @@
     try {
       keyboardFocus = Boolean(event.target.matches?.(":focus-visible"));
     } catch {
-      keyboardFocus = false;
+      /* Older browsers without :focus-visible — keep the default. */
     }
     if (keyboardFocus) focused = true;
     updatePlayback();

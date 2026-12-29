@@ -1,15 +1,27 @@
 /* ==========================================================================
-   Header — sticky-free top bar with brand mark, navigation & CTA
+   Header — desktop bar with brand mark, centred nav & CTA
+   --------------------------------------------------------------------------
+   Desktop (>760px):
+     grid 1fr auto 1fr keeps the nav optically centred between the logo and
+     the CTA.
+   Mobile (≤760px):
+     layout switches to flex in responsive.css; the menu trigger and drawer
+     live in layout/menu.css so the header module stays focused on the bar.
    ========================================================================== */
 
 .site-header {
+  position: relative;
+  z-index: 70;
   height: 82px;
   padding: 0 7.2%;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   background: var(--paper);
-  animation: header-arrive 650ms ease both;
+  /* `backwards` (not `both`) so no transform lingers after the entrance.
+     A lingering transform would make the header the containing block for
+     the fixed-position mobile drawer and scrim. */
+  animation: header-arrive 650ms ease backwards;
 }
 
 /* Square logo frame; the image is slightly cropped vertically to trim
@@ -19,6 +31,7 @@
   height: 70px;
   display: block;
   overflow: hidden;
+  justify-self: start;
 }
 
 .brand-logo img {
@@ -31,32 +44,48 @@
 .main-nav {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 38px;
-  color: #5e5a53;
+  color: var(--ink-soft);
   font-size: 12px;
 }
 
 .main-nav a,
 .footer-links a {
-  transition: color 180ms ease;
+  transition: color var(--duration-fast) ease;
 }
 
 .main-nav a:hover,
 .footer-links a:hover {
-  color: #a17d4b;
+  color: var(--accent-ink);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-self: end;
 }
 
 .header-cta {
   padding: 12px 17px;
-  border: 1px solid #c9c3b9;
+  border: 1px solid var(--line-strong);
   font-size: 11px;
-  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+  transition:
+    background var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    transform var(--duration-fast) ease;
 }
 
 .header-cta:hover {
   transform: translateY(-2px);
   background: var(--ink);
-  color: white;
+  color: var(--cream-bright);
+}
+
+.header-cta:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 4px;
 }
 
 .header-cta span {

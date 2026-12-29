@@ -3,8 +3,9 @@
    --------------------------------------------------------------------------
    Breakpoints:
      ≤ 980px  → showcase header stacks; smaller carousel
-     ≤ 760px  → tablet / phone: mobile nav, mobile hero, 2-column services
-     ≤ 440px  → compact phone tweaks (controls, type, spacing)
+     ≤ 760px  → tablet / phone: mobile header layout, mobile hero, 2-col services
+     ≤ 440px  → compact phone tweaks (header padding, controls, type, spacing)
+   Menu/drawer breakpoints live with the component in layout/menu.css.
    ========================================================================== */
 
 /* ---------- ≤ 980px: tablet & small desktop ---------- */
@@ -38,30 +39,21 @@
 
 /* ---------- ≤ 760px: tablet portrait / large phone ---------- */
 @media (max-width: 760px) {
+  /* Header switches to flex so logo + hamburger sit at opposite ends.
+     Menu trigger/drawer styles live in layout/menu.css. */
   .site-header {
     height: 70px;
     padding: 0 6%;
-  }
-
-  .main-nav {
-    gap: 18px;
-    font-size: 10px;
-  }
-
-  .main-nav a:first-child {
-    display: none;
-  }
-
-  .header-cta {
-    padding: 10px 12px;
-    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
 
   .hero {
     min-height: min(680px, calc(100svh - 70px));
   }
 
-/* The hero photo spans the full width on small screens and fades into the
+  /* The hero photo spans the full width on small screens and fades into the
      brown gradient at the bottom, where the copy is anchored. */
   .hero-image {
     left: 0;
@@ -205,15 +197,15 @@
   .service-card {
     min-height: 220px;
     padding: 22px 18px;
-    border-bottom: 1px solid #dedbd4;
+    border-bottom: 1px solid var(--line);
   }
 
   .service-card:nth-child(odd) {
-    border-left: 1px solid #dedbd4;
+    border-left: 1px solid var(--line);
   }
 
   .service-card:nth-child(even) {
-    border-right: 1px solid #dedbd4;
+    border-right: 1px solid var(--line);
   }
 
   .service-card:nth-last-child(-n + 2) {
@@ -233,13 +225,8 @@
 
 /* ---------- ≤ 440px: compact phones ---------- */
 @media (max-width: 440px) {
-  .main-nav {
-    gap: 12px;
-  }
-
-  .header-cta {
-    border: 0;
-    padding: 8px 0 8px 6px;
+  .site-header {
+    padding: 0 5%;
   }
 
   .hero-content {

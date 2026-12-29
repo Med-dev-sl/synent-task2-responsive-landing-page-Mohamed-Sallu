@@ -8,7 +8,7 @@
   place-items: center;
   padding: 70px 7%;
   background: #302d28;
-  color: white;
+  color: var(--cream-bright);
   text-align: center;
 }
 
@@ -40,7 +40,7 @@
 /* Outline button variant on the dark contact band */
 .button-outline {
   border: 1px solid #948a7b;
-  color: white;
+  color: var(--cream-bright);
 }
 
 .button-outline:hover {

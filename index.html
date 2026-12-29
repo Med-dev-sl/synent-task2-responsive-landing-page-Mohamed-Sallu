@@ -17,7 +17,27 @@
       name="description"
       content="A.J Captures creates heartfelt photography for weddings, portraits, and life's most meaningful moments."
     />
+    <meta name="theme-color" content="#1b120c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="A.J Captures — Moments, made timeless" />
+    <meta
+      property="og:description"
+      content="A.J Captures creates heartfelt photography for weddings, portraits, and life's most meaningful moments."
+    />
+    <meta name="twitter:card" content="summary" />
     <title>A.J Captures — Moments, made timeless</title>
+    <!-- Favicon: brand logo resized to 180×180 for tab / home-screen icons -->
+    <link rel="icon" type="image/png" sizes="180x180" href="assets/images/brand/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/images/brand/favicon.png" />
+    <!-- LCP hero preload: lets the browser pick the right srcset candidate early -->
+    <link
+      rel="preload"
+      as="image"
+      href="assets/images/hero/ajc16.jpg"
+      imagesrcset="assets/images/hero/ajc16-960.jpg 960w, assets/images/hero/ajc16.jpg 1920w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
     <!-- Typography: Playfair Display (headings) + DM Sans (body/UI) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -36,17 +56,45 @@
     </script>
   </head>
   <body>
-    <!-- ==================== Header ==================== -->
+    <!-- ==================== Header ====================
+         Desktop: logo · centred inline nav · "Let's create" CTA.
+         Mobile (≤760px): logo · hamburger button. The same <nav> becomes a
+         slide-in drawer; menu.js toggles body.menu-open and aria-expanded. -->
     <header class="site-header">
       <a class="brand-logo" href="#" aria-label="A.J Captures home">
-        <img src="assets/images/brand/logo.png" alt="" />
+        <img src="assets/images/brand/logo.png" alt="" width="512" height="512" />
       </a>
-      <nav class="main-nav" aria-label="Main navigation">
-        <a href="#portfolio">Portfolio</a>
-        <a href="#services">Services</a>
-        <a href="#contact">Contact</a>
+
+      <nav class="main-nav" id="site-menu" aria-label="Main navigation">
+        <a href="#portfolio"><span class="nav-index" aria-hidden="true">01</span>Portfolio</a>
+        <a href="#services"><span class="nav-index" aria-hidden="true">02</span>Services</a>
+        <a href="#contact"><span class="nav-index" aria-hidden="true">03</span>Contact</a>
+        <!-- Mobile-only CTA shown inside the drawer (desktop uses .header-cta) -->
+        <a class="nav-cta" href="#contact">Let's create <span aria-hidden="true">↗</span></a>
+        <p class="nav-footnote" aria-hidden="true">
+          Real moments,<br /><em>beautifully remembered.</em>
+        </p>
       </nav>
-      <a class="header-cta" href="#contact">Let's create <span aria-hidden="true">↗</span></a>
+
+      <div class="header-actions">
+        <a class="header-cta" href="#contact">Let's create <span aria-hidden="true">↗</span></a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-controls="site-menu"
+          aria-expanded="false"
+          aria-label="Open menu"
+          data-menu-toggle
+        >
+          <span class="menu-toggle-box" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Clickable dim layer behind the open drawer; hidden from assistive tech -->
+      <div class="menu-scrim" data-menu-close aria-hidden="true"></div>
     </header>
 
     <main>
@@ -55,30 +103,43 @@
         <img
           class="hero-image"
           src="assets/images/hero/ajc16.jpg"
+          srcset="assets/images/hero/ajc16-960.jpg 960w, assets/images/hero/ajc16.jpg 1920w"
+          sizes="100vw"
+          width="1920"
+          height="2880"
           alt="A bride celebrating with guests at her wedding"
+          fetchpriority="high"
+          decoding="async"
         />
         <div class="hero-shade"></div>
         <div class="hero-content">
           <p class="eyebrow"><span></span> PHOTOGRAPHY FOR THE FEELING</p>
           <h1>Moments,<br />made <em>timeless.</em></h1>
           <p class="hero-copy">
-            The happy tears, the little in-betweens, the people you love most.
-            We capture it all, just as it felt.
+            The happy tears, the little in-betweens, the people you love most. We capture it all,
+            just as it felt.
           </p>
-          <a class="button button-light" href="#contact">Explore the experience <span aria-hidden="true">↗</span></a>
+          <a class="button button-light" href="#contact"
+            >Explore the experience <span aria-hidden="true">↗</span></a
+          >
         </div>
-        <div class="hero-caption"><span>PORTRAITS · WEDDINGS · STORIES</span><span>THE ART OF REMEMBERING</span></div>
+        <div class="hero-caption">
+          <span>PORTRAITS · WEDDINGS · STORIES</span><span>THE ART OF REMEMBERING</span>
+        </div>
         <div class="hero-scroll" aria-hidden="true"><span></span> SCROLL TO EXPLORE</div>
       </section>
 
       <!-- ==================== Intro ==================== -->
       <section class="intro section-wrap intro--compact">
         <p class="eyebrow eyebrow-dark">A LITTLE ABOUT US</p>
-        <h2>For the moments you’ll<br class="desktop-break" /> want to <em>feel again.</em></h2>
+        <h2>
+          For the moments you’ll<br class="desktop-break" />
+          want to <em>feel again.</em>
+        </h2>
         <p class="intro-copy">
-          More than a photograph, it’s a way back. A.J Captures makes thoughtful,
-          artful images that bring you right back to the laughter, the warmth,
-          and the wonderful chaos of being together.
+          More than a photograph, it’s a way back. A.J Captures makes thoughtful, artful images that
+          bring you right back to the laughter, the warmth, and the wonderful chaos of being
+          together.
         </p>
       </section>
 
@@ -100,7 +161,12 @@
                 <span class="count-total">05</span>
               </div>
               <div class="showcase-controls">
-                <button class="carousel-pause" type="button" data-carousel-pause aria-label="Pause slideshow">
+                <button
+                  class="carousel-pause"
+                  type="button"
+                  data-carousel-pause
+                  aria-label="Pause slideshow"
+                >
                   <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M8.5 5.5v13M15.5 5.5v13" />
                   </svg>
@@ -108,12 +174,22 @@
                     <path d="M8 5.5v13l10.5-6.5z" />
                   </svg>
                 </button>
-                <button class="carousel-btn" type="button" data-carousel-prev aria-label="Previous story">
+                <button
+                  class="carousel-btn"
+                  type="button"
+                  data-carousel-prev
+                  aria-label="Previous story"
+                >
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M19 12H5m6-6-6 6 6 6" />
                   </svg>
                 </button>
-                <button class="carousel-btn" type="button" data-carousel-next aria-label="Next story">
+                <button
+                  class="carousel-btn"
+                  type="button"
+                  data-carousel-next
+                  aria-label="Next story"
+                >
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 12h14m-6-6 6 6-6 6" />
                   </svg>
@@ -122,9 +198,8 @@
             </div>
           </div>
 
-          <div
+          <section
             class="carousel reveal"
-            role="region"
             aria-roledescription="carousel"
             aria-label="Selected stories from A.J Captures"
             tabindex="0"
@@ -149,9 +224,17 @@
                 <div class="slide-frame">
                   <img
                     src="assets/images/portfolio/ajc_0480.jpg"
+                    srcset="
+                      assets/images/portfolio/ajc_0480-640.jpg  640w,
+                      assets/images/portfolio/ajc_0480.jpg     1200w
+                    "
+                    sizes="(max-width: 440px) 68vw, (max-width: 760px) 56vw, 420px"
+                    width="1200"
+                    height="1500"
                     alt="Woman in a brown hat and striped shorts reading a newspaper among tall corn stalks"
                     draggable="false"
                     loading="lazy"
+                    decoding="async"
                     style="--focus: 50% 42%"
                   />
                 </div>
@@ -178,9 +261,17 @@
                 <div class="slide-frame">
                   <img
                     src="assets/images/portfolio/ajc_4039.jpg"
+                    srcset="
+                      assets/images/portfolio/ajc_4039-640.jpg  640w,
+                      assets/images/portfolio/ajc_4039.jpg     1200w
+                    "
+                    sizes="(max-width: 440px) 68vw, (max-width: 760px) 56vw, 420px"
+                    width="1200"
+                    height="1500"
                     alt="Bride in a beaded blue dress smiling as she is laced into her gown"
                     draggable="false"
                     loading="lazy"
+                    decoding="async"
                     style="--focus: 50% 34%"
                   />
                 </div>
@@ -207,9 +298,17 @@
                 <div class="slide-frame">
                   <img
                     src="assets/images/portfolio/IMG_5673.jpg"
+                    srcset="
+                      assets/images/portfolio/IMG_5673-640.jpg  640w,
+                      assets/images/portfolio/IMG_5673.jpg     1200w
+                    "
+                    sizes="(max-width: 440px) 68vw, (max-width: 760px) 56vw, 420px"
+                    width="1200"
+                    height="1500"
                     alt="Studio portrait of a woman in a red velvet dress with her eyes closed"
                     draggable="false"
                     loading="lazy"
+                    decoding="async"
                     style="--focus: 50% 26%"
                   />
                 </div>
@@ -236,9 +335,17 @@
                 <div class="slide-frame">
                   <img
                     src="assets/images/portfolio/ajc_3866.jpg"
+                    srcset="
+                      assets/images/portfolio/ajc_3866-640.jpg  640w,
+                      assets/images/portfolio/ajc_3866.jpg     1200w
+                    "
+                    sizes="(max-width: 440px) 68vw, (max-width: 760px) 56vw, 420px"
+                    width="1200"
+                    height="1500"
                     alt="Studio portrait of a woman in a tailored brown blazer with her arms crossed"
                     draggable="false"
                     loading="lazy"
+                    decoding="async"
                     style="--focus: 50% 30%"
                   />
                 </div>
@@ -265,9 +372,17 @@
                 <div class="slide-frame">
                   <img
                     src="assets/images/portfolio/ajc_3980.jpg"
+                    srcset="
+                      assets/images/portfolio/ajc_3980-640.jpg  640w,
+                      assets/images/portfolio/ajc_3980.jpg     1200w
+                    "
+                    sizes="(max-width: 440px) 68vw, (max-width: 760px) 56vw, 420px"
+                    width="1200"
+                    height="1500"
                     alt="Silver embellished heels hanging from a wall sconce beside a crystal lamp"
                     draggable="false"
                     loading="lazy"
+                    decoding="async"
                     style="--focus: 50% 50%"
                   />
                 </div>
@@ -331,7 +446,7 @@
                 <span>←</span> Drag or swipe to explore <span>→</span>
               </p>
             </div>
-          </div>
+          </section>
 
           <!-- Screen-reader announcement updated whenever the slide changes. -->
           <p class="sr-only" aria-live="polite" data-carousel-live></p>
@@ -353,28 +468,36 @@
             <div class="service-icon" aria-hidden="true">♡</div>
             <h3>Weddings</h3>
             <p>Honest, joy-filled storytelling from the first look to the last dance.</p>
-            <a href="#contact" aria-label="Ask about wedding photography">DISCOVER <span aria-hidden="true">↗</span></a>
+            <a href="#contact" aria-label="Ask about wedding photography"
+              >DISCOVER <span aria-hidden="true">↗</span></a
+            >
           </article>
           <article class="service-card">
             <span class="service-number">02</span>
             <div class="service-icon" aria-hidden="true">✳</div>
             <h3>Portraits</h3>
             <p>Relaxed, genuine portraits that look and feel like the real you.</p>
-            <a href="#contact" aria-label="Ask about portrait photography">DISCOVER <span aria-hidden="true">↗</span></a>
+            <a href="#contact" aria-label="Ask about portrait photography"
+              >DISCOVER <span aria-hidden="true">↗</span></a
+            >
           </article>
           <article class="service-card">
             <span class="service-number">03</span>
             <div class="service-icon" aria-hidden="true">✧</div>
             <h3>Celebrations</h3>
             <p>The milestones, reunions, and once-in-a-lifetime kind of days.</p>
-            <a href="#contact" aria-label="Ask about event photography">DISCOVER <span aria-hidden="true">↗</span></a>
+            <a href="#contact" aria-label="Ask about event photography"
+              >DISCOVER <span aria-hidden="true">↗</span></a
+            >
           </article>
           <article class="service-card">
             <span class="service-number">04</span>
             <div class="service-icon" aria-hidden="true">⌂</div>
             <h3>Family</h3>
             <p>The sweet, silly, beautifully imperfect story of your people.</p>
-            <a href="#contact" aria-label="Ask about family photography">DISCOVER <span aria-hidden="true">↗</span></a>
+            <a href="#contact" aria-label="Ask about family photography"
+              >DISCOVER <span aria-hidden="true">↗</span></a
+            >
           </article>
         </div>
       </section>
@@ -397,7 +520,7 @@
               WhatsApp <span aria-hidden="true">↗</span>
             </a>
             <a class="button button-outline" href="tel:+23278194890">
-              Call +232 78 194 890 <span aria-hidden="true">↗</span>
+              Call&nbsp;+232&nbsp;78&nbsp;194&nbsp;890 <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
@@ -407,7 +530,14 @@
     <!-- ==================== Footer ==================== -->
     <footer class="site-footer">
       <a class="brand-logo" href="#" aria-label="A.J Captures home">
-        <img src="assets/images/brand/logo.png" alt="" />
+        <img
+          src="assets/images/brand/logo.png"
+          alt=""
+          width="512"
+          height="512"
+          loading="lazy"
+          decoding="async"
+        />
       </a>
       <p>Real moments. Beautifully remembered.</p>
       <div class="footer-links">
@@ -423,5 +553,6 @@
          opened directly from disk via file://. -->
     <script src="assets/js/reveal.js" defer></script>
     <script src="assets/js/carousel.js" defer></script>
+    <script src="assets/js/menu.js" defer></script>
   </body>
 </html>

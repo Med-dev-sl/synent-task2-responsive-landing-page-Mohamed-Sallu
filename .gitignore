@@ -1,9 +1,6 @@
-# OS files
-.DS_Store
-Thumbs.db
-
-# Editor / tooling
-.vscode/
-.idea/
-*.log
 node_modules/
+test-results/
+playwright-report/
+blob-report/
+.DS_Store
+*.log

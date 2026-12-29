@@ -1,0 +1,8 @@
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+package-lock.json
+assets/images/
+docs/preview.jpg
+*.log

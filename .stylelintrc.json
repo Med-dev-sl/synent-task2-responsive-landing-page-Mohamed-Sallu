@@ -1,0 +1,28 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "rules": {
+    "media-feature-range-notation": "prefix",
+    "selector-class-pattern": null,
+    "no-descending-specificity": null,
+    "declaration-empty-line-before": null,
+    "comment-empty-line-before": null,
+    "rule-empty-line-before": null,
+    "value-keyword-case": null,
+    "property-no-vendor-prefix": [
+      true,
+      {
+        "ignoreProperties": [
+          "-webkit-backdrop-filter",
+          "-webkit-backface-visibility",
+          "-webkit-background-clip",
+          "-webkit-font-smoothing",
+          "-webkit-mask-image",
+          "-webkit-tap-highlight-color",
+          "-webkit-text-fill-color",
+          "-webkit-user-drag",
+          "-webkit-user-select"
+        ]
+      }
+    ]
+  }
+}
