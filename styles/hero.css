@@ -1,11 +1,40 @@
 .hero {
   min-height: min(720px, calc(100svh - 82px));
   position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   overflow: hidden;
   color: white;
-  background: #433c34;
+  background-color: #1b120c;
+  background-image:
+    radial-gradient(105% 130% at 2% 18%, rgb(171 111 62 / 68%) 0%, rgb(171 111 62 / 0%) 56%),
+    radial-gradient(75% 95% at 4% 100%, rgb(207 172 122 / 24%) 0%, rgb(207 172 122 / 0%) 54%),
+    linear-gradient(102deg, #5d3a20 0%, #442a18 28%, #2c1b11 54%, #1d120c 78%, #150e0a 100%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(34% 52% at 8% 72%, rgb(206 164 108 / 26%), transparent 72%),
+    radial-gradient(30% 42% at 19% 4%, rgb(190 128 76 / 26%), transparent 74%);
+  filter: blur(6px);
+  pointer-events: none;
+  animation: hero-glow 14s ease-in-out infinite alternate;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-image: var(--grain);
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  pointer-events: none;
 }
 
 .hero-image,
@@ -18,22 +47,50 @@
 
 .hero-image {
   left: auto;
-  width: 78%;
+  right: 0;
+  width: 86%;
+  z-index: 0;
   object-fit: cover;
   object-position: center 30%;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(0 0 0 / 28%) 12%,
+    #000 38%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(0 0 0 / 28%) 12%,
+    #000 38%,
+    #000 100%
+  );
   animation: image-settle 1.4s cubic-bezier(0.2, 0.65, 0.3, 1) both,
     image-drift 24s ease-in-out 1.4s infinite alternate;
 }
 
 .hero-shade {
-  background: linear-gradient(90deg, rgb(24 22 20 / 76%) 0%, rgb(24 22 20 / 44%) 43%, rgb(24 22 20 / 8%) 100%),
-    linear-gradient(0deg, rgb(21 20 18 / 25%), transparent 42%);
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgb(38 23 14 / 94%) 0%,
+      rgb(66 40 22 / 88%) 16%,
+      rgb(78 47 25 / 70%) 32%,
+      rgb(54 32 18 / 42%) 50%,
+      rgb(28 17 11 / 14%) 66%,
+      rgb(28 17 11 / 0%) 80%
+    ),
+    linear-gradient(0deg, rgb(16 11 8 / 58%) 0%, rgb(16 11 8 / 10%) 30%, rgb(16 11 8 / 0%) 52%),
+    radial-gradient(72% 110% at 0% 50%, rgb(136 82 44 / 38%) 0%, rgb(136 82 44 / 0%) 64%);
 }
 
 .hero-content {
   width: min(650px, 54%);
   position: relative;
-  z-index: 1;
+  z-index: 3;
   margin: 0 0 10px 8%;
   animation: content-arrive 850ms 180ms ease both;
 }
@@ -48,6 +105,13 @@
 .contact h2 em {
   color: #d7bd94;
   font-weight: 500;
+}
+
+.hero h1 em {
+  background: linear-gradient(100deg, #f1ddbd 0%, #d7bd94 46%, #c19f6d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .hero-copy {
@@ -69,7 +133,7 @@
 
 .hero-caption {
   position: absolute;
-  z-index: 1;
+  z-index: 3;
   right: 7.2%;
   bottom: 34px;
   display: flex;
@@ -85,7 +149,7 @@
 
 .hero-scroll {
   position: absolute;
-  z-index: 1;
+  z-index: 3;
   left: 7.2%;
   bottom: 34px;
   color: #e9e3da;
@@ -100,6 +164,17 @@
   height: 1px;
   margin: 0 9px 3px 0;
   background: var(--accent);
+}
+
+@keyframes hero-glow {
+  from {
+    opacity: 0.55;
+    transform: translate3d(-2%, 1%, 0) scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(2%, -1%, 0) scale(1.08);
+  }
 }
 
 @keyframes image-settle {

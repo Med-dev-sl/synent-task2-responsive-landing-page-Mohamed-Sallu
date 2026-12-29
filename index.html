@@ -15,6 +15,9 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
   </head>
   <body>
     <header class="site-header">
@@ -22,7 +25,7 @@
         <img src="logo.png" alt="" />
       </a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="#work">The experience</a>
+        <a href="#portfolio">Portfolio</a>
         <a href="#services">Services</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -46,11 +49,11 @@
           </p>
           <a class="button button-light" href="#contact">Explore the experience <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="hero-caption"><span>01 / 04</span><span>THE ART OF REMEMBERING</span></div>
+        <div class="hero-caption"><span>PORTRAITS · WEDDINGS · STORIES</span><span>THE ART OF REMEMBERING</span></div>
         <div class="hero-scroll" aria-hidden="true"><span></span> SCROLL TO EXPLORE</div>
       </section>
 
-      <section class="intro section-wrap">
+      <section class="intro section-wrap intro--compact">
         <p class="eyebrow eyebrow-dark">A LITTLE ABOUT US</p>
         <h2>For the moments you’ll<br class="desktop-break" /> want to <em>feel again.</em></h2>
         <p class="intro-copy">
@@ -58,6 +61,250 @@
           artful images that bring you right back to the laughter, the warmth,
           and the wonderful chaos of being together.
         </p>
+      </section>
+
+      <section class="showcase" id="portfolio" aria-labelledby="showcase-title">
+        <div class="showcase-inner" data-carousel>
+          <div class="showcase-head reveal">
+            <div class="showcase-title">
+              <p class="eyebrow"><span></span> SELECTED STORIES</p>
+              <h2 id="showcase-title">A few of our favourite <em>feelings.</em></h2>
+            </div>
+            <div class="showcase-controls-wrap">
+              <div class="showcase-count" aria-hidden="true">
+                <span class="count-current" data-carousel-current>01</span>
+                <span class="count-line"></span>
+                <span class="count-total">05</span>
+              </div>
+              <div class="showcase-controls">
+                <button class="carousel-pause" type="button" data-carousel-pause aria-label="Pause slideshow">
+                  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8.5 5.5v13M15.5 5.5v13" />
+                  </svg>
+                  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5.5v13l10.5-6.5z" />
+                  </svg>
+                </button>
+                <button class="carousel-btn" type="button" data-carousel-prev aria-label="Previous story">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 12H5m6-6-6 6 6 6" />
+                  </svg>
+                </button>
+                <button class="carousel-btn" type="button" data-carousel-next aria-label="Next story">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14m-6-6 6 6-6 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="carousel reveal"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Selected stories from A.J Captures"
+            tabindex="0"
+          >
+            <div class="carousel-track" data-carousel-track>
+              <article
+                class="carousel-slide"
+                data-carousel-slide
+                data-offset="0"
+                data-title="Sunday, unhurried"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="1 of 5"
+                aria-hidden="false"
+              >
+                <div class="slide-frame">
+                  <img
+                    src="img/ajc_0480.jpg"
+                    alt="Woman in a brown hat and striped shorts reading a newspaper among tall corn stalks"
+                    draggable="false"
+                    loading="lazy"
+                    style="--focus: 50% 42%"
+                  />
+                </div>
+                <div class="slide-veil"></div>
+                <div class="slide-caption">
+                  <span class="slide-index" aria-hidden="true">01</span>
+                  <div class="slide-text">
+                    <p class="slide-tag">Editorial portrait</p>
+                    <h3>Sunday, unhurried</h3>
+                  </div>
+                </div>
+              </article>
+
+              <article
+                class="carousel-slide"
+                data-carousel-slide
+                data-offset="1"
+                data-title="Before the first look"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="2 of 5"
+                aria-hidden="true"
+              >
+                <div class="slide-frame">
+                  <img
+                    src="img/ajc_4039.jpg"
+                    alt="Bride in a beaded blue dress smiling as she is laced into her gown"
+                    draggable="false"
+                    loading="lazy"
+                    style="--focus: 50% 34%"
+                  />
+                </div>
+                <div class="slide-veil"></div>
+                <div class="slide-caption">
+                  <span class="slide-index" aria-hidden="true">02</span>
+                  <div class="slide-text">
+                    <p class="slide-tag">Wedding story</p>
+                    <h3>Before the first look</h3>
+                  </div>
+                </div>
+              </article>
+
+              <article
+                class="carousel-slide"
+                data-carousel-slide
+                data-offset="2"
+                data-title="Quiet confidence"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="3 of 5"
+                aria-hidden="true"
+              >
+                <div class="slide-frame">
+                  <img
+                    src="img/IMG_5673.jpg"
+                    alt="Studio portrait of a woman in a red velvet dress with her eyes closed"
+                    draggable="false"
+                    loading="lazy"
+                    style="--focus: 50% 26%"
+                  />
+                </div>
+                <div class="slide-veil"></div>
+                <div class="slide-caption">
+                  <span class="slide-index" aria-hidden="true">03</span>
+                  <div class="slide-text">
+                    <p class="slide-tag">Studio portrait</p>
+                    <h3>Quiet confidence</h3>
+                  </div>
+                </div>
+              </article>
+
+              <article
+                class="carousel-slide"
+                data-carousel-slide
+                data-offset="-2"
+                data-title="Softly powerful"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="4 of 5"
+                aria-hidden="true"
+              >
+                <div class="slide-frame">
+                  <img
+                    src="img/ajc_3866.jpg"
+                    alt="Studio portrait of a woman in a tailored brown blazer with her arms crossed"
+                    draggable="false"
+                    loading="lazy"
+                    style="--focus: 50% 30%"
+                  />
+                </div>
+                <div class="slide-veil"></div>
+                <div class="slide-caption">
+                  <span class="slide-index" aria-hidden="true">04</span>
+                  <div class="slide-text">
+                    <p class="slide-tag">Portrait</p>
+                    <h3>Softly powerful</h3>
+                  </div>
+                </div>
+              </article>
+
+              <article
+                class="carousel-slide"
+                data-carousel-slide
+                data-offset="-1"
+                data-title="Every last glimmer"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="5 of 5"
+                aria-hidden="true"
+              >
+                <div class="slide-frame">
+                  <img
+                    src="img/ajc_3980.jpg"
+                    alt="Silver embellished heels hanging from a wall sconce beside a crystal lamp"
+                    draggable="false"
+                    loading="lazy"
+                    style="--focus: 50% 50%"
+                  />
+                </div>
+                <div class="slide-veil"></div>
+                <div class="slide-caption">
+                  <span class="slide-index" aria-hidden="true">05</span>
+                  <div class="slide-text">
+                    <p class="slide-tag">The details</p>
+                    <h3>Every last glimmer</h3>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="carousel-footer">
+              <div class="carousel-progress" role="group" aria-label="Choose a story">
+                <button
+                  class="progress-dot is-active"
+                  type="button"
+                  data-carousel-dot
+                  aria-label="Go to story 1: Sunday, unhurried"
+                  aria-current="true"
+                >
+                  <span class="progress-fill"></span>
+                </button>
+                <button
+                  class="progress-dot"
+                  type="button"
+                  data-carousel-dot
+                  aria-label="Go to story 2: Before the first look"
+                >
+                  <span class="progress-fill"></span>
+                </button>
+                <button
+                  class="progress-dot"
+                  type="button"
+                  data-carousel-dot
+                  aria-label="Go to story 3: Quiet confidence"
+                >
+                  <span class="progress-fill"></span>
+                </button>
+                <button
+                  class="progress-dot"
+                  type="button"
+                  data-carousel-dot
+                  aria-label="Go to story 4: Softly powerful"
+                >
+                  <span class="progress-fill"></span>
+                </button>
+                <button
+                  class="progress-dot"
+                  type="button"
+                  data-carousel-dot
+                  aria-label="Go to story 5: Every last glimmer"
+                >
+                  <span class="progress-fill"></span>
+                </button>
+              </div>
+              <p class="carousel-hint" aria-hidden="true">
+                <span>←</span> Drag or swipe to explore <span>→</span>
+              </p>
+            </div>
+          </div>
+
+          <p class="sr-only" aria-live="polite" data-carousel-live></p>
+        </div>
       </section>
 
       <section class="services section-wrap" id="services">
@@ -130,12 +377,14 @@
       </a>
       <p>Real moments. Beautifully remembered.</p>
       <div class="footer-links">
-        <a href="#work">Portfolio</a>
+        <a href="#portfolio">Portfolio</a>
         <a href="mailto:vajalawilliams@gmail.com">Email us</a>
         <a href="https://wa.me/23278194890" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         <a href="tel:+23278194890">Call</a>
       </div>
       <span class="copyright">© 2026 A.J Captures</span>
     </footer>
+
+    <script src="script.js" defer></script>
   </body>
 </html>
