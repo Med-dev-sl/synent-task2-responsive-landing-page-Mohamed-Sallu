@@ -1,0 +1,19 @@
+/* ==========================================================================
+   A.J Captures — Stylesheet entry point
+   --------------------------------------------------------------------------
+   Import order matters:
+   1. Base        → design tokens, reset, shared utilities
+   2. Layout      → global header + footer
+   3. Sections    → page sections in visual / cascade order
+   4. Responsive  → breakpoint overrides (must load last)
+   ========================================================================== */
+
+@import url("./base/base.css");
+@import url("./layout/header.css");
+@import url("./sections/hero.css");
+@import url("./sections/intro.css");
+@import url("./sections/showcase.css");
+@import url("./sections/services.css");
+@import url("./sections/contact.css");
+@import url("./layout/footer.css");
+@import url("./responsive.css");

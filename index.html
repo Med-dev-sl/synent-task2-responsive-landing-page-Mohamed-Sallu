@@ -1,4 +1,14 @@
 <!doctype html>
+<!--
+  A.J Captures — responsive landing page
+  ----------------------------------------------------------------------------
+  Structure:
+    <head>      fonts, stylesheet entry, JS feature flag
+    <header>    brand logo, primary nav, "Let's create" CTA
+    <main>      hero → intro → portfolio carousel → services → contact
+    <footer>    brand, tagline, quick links, copyright
+  See README.md for the full project guide and customization notes.
+-->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -8,21 +18,28 @@
       content="A.J Captures creates heartfelt photography for weddings, portraits, and life's most meaningful moments."
     />
     <title>A.J Captures — Moments, made timeless</title>
+    <!-- Typography: Playfair Display (headings) + DM Sans (body/UI) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+
+    <!-- Main stylesheet (imports every CSS module in cascade order) -->
+    <link rel="stylesheet" href="assets/css/main.css" />
+
+    <!-- Feature flag for progressive enhancement: reveal elements are hidden
+         only when JS is enabled, then animated in by assets/js/reveal.js. -->
     <script>
       document.documentElement.classList.add("js");
     </script>
   </head>
   <body>
+    <!-- ==================== Header ==================== -->
     <header class="site-header">
       <a class="brand-logo" href="#" aria-label="A.J Captures home">
-        <img src="logo.png" alt="" />
+        <img src="assets/images/brand/logo.png" alt="" />
       </a>
       <nav class="main-nav" aria-label="Main navigation">
         <a href="#portfolio">Portfolio</a>
@@ -33,10 +50,11 @@
     </header>
 
     <main>
+      <!-- ==================== Hero ==================== -->
       <section class="hero" id="work">
         <img
           class="hero-image"
-          src="img/ajc16.jpg"
+          src="assets/images/hero/ajc16.jpg"
           alt="A bride celebrating with guests at her wedding"
         />
         <div class="hero-shade"></div>
@@ -53,6 +71,7 @@
         <div class="hero-scroll" aria-hidden="true"><span></span> SCROLL TO EXPLORE</div>
       </section>
 
+      <!-- ==================== Intro ==================== -->
       <section class="intro section-wrap intro--compact">
         <p class="eyebrow eyebrow-dark">A LITTLE ABOUT US</p>
         <h2>For the moments you’ll<br class="desktop-break" /> want to <em>feel again.</em></h2>
@@ -63,8 +82,12 @@
         </p>
       </section>
 
+      <!-- ==================== Portfolio carousel ====================
+           The wrapper carries data-carousel (root) and data-autoplay (ms).
+           Slide order defines the starting sequence; JS handles offsets,
+           controls, autoplay, swiping and keyboard navigation. -->
       <section class="showcase" id="portfolio" aria-labelledby="showcase-title">
-        <div class="showcase-inner" data-carousel>
+        <div class="showcase-inner" data-carousel data-autoplay="5600">
           <div class="showcase-head reveal">
             <div class="showcase-title">
               <p class="eyebrow"><span></span> SELECTED STORIES</p>
@@ -106,7 +129,13 @@
             aria-label="Selected stories from A.J Captures"
             tabindex="0"
           >
+            <!-- Stage: JS assigns data-offset="-2…2" to each slide. -->
             <div class="carousel-track" data-carousel-track>
+              <!-- Each slide is a <article>. data-offset is recalculated by JS;
+                   data-title feeds the screen-reader live region; the inline
+                   --focus custom property sets the image's object-position.
+                   Add or remove slides freely — controls, dots, counter and
+                   aria labels should be kept in sync (see README.md). -->
               <article
                 class="carousel-slide"
                 data-carousel-slide
@@ -119,7 +148,7 @@
               >
                 <div class="slide-frame">
                   <img
-                    src="img/ajc_0480.jpg"
+                    src="assets/images/portfolio/ajc_0480.jpg"
                     alt="Woman in a brown hat and striped shorts reading a newspaper among tall corn stalks"
                     draggable="false"
                     loading="lazy"
@@ -148,7 +177,7 @@
               >
                 <div class="slide-frame">
                   <img
-                    src="img/ajc_4039.jpg"
+                    src="assets/images/portfolio/ajc_4039.jpg"
                     alt="Bride in a beaded blue dress smiling as she is laced into her gown"
                     draggable="false"
                     loading="lazy"
@@ -177,7 +206,7 @@
               >
                 <div class="slide-frame">
                   <img
-                    src="img/IMG_5673.jpg"
+                    src="assets/images/portfolio/IMG_5673.jpg"
                     alt="Studio portrait of a woman in a red velvet dress with her eyes closed"
                     draggable="false"
                     loading="lazy"
@@ -206,7 +235,7 @@
               >
                 <div class="slide-frame">
                   <img
-                    src="img/ajc_3866.jpg"
+                    src="assets/images/portfolio/ajc_3866.jpg"
                     alt="Studio portrait of a woman in a tailored brown blazer with her arms crossed"
                     draggable="false"
                     loading="lazy"
@@ -235,7 +264,7 @@
               >
                 <div class="slide-frame">
                   <img
-                    src="img/ajc_3980.jpg"
+                    src="assets/images/portfolio/ajc_3980.jpg"
                     alt="Silver embellished heels hanging from a wall sconce beside a crystal lamp"
                     draggable="false"
                     loading="lazy"
@@ -253,6 +282,7 @@
               </article>
             </div>
 
+            <!-- Progress segments double as jump-to-slide buttons. -->
             <div class="carousel-footer">
               <div class="carousel-progress" role="group" aria-label="Choose a story">
                 <button
@@ -303,10 +333,12 @@
             </div>
           </div>
 
+          <!-- Screen-reader announcement updated whenever the slide changes. -->
           <p class="sr-only" aria-live="polite" data-carousel-live></p>
         </div>
       </section>
 
+      <!-- ==================== Services ==================== -->
       <section class="services section-wrap" id="services">
         <div class="section-heading">
           <div>
@@ -347,6 +379,7 @@
         </div>
       </section>
 
+      <!-- ==================== Contact ==================== -->
       <section class="contact" id="contact">
         <div class="contact-inner">
           <p class="eyebrow"><span></span> YOUR STORY STARTS HERE</p>
@@ -371,9 +404,10 @@
       </section>
     </main>
 
+    <!-- ==================== Footer ==================== -->
     <footer class="site-footer">
       <a class="brand-logo" href="#" aria-label="A.J Captures home">
-        <img src="logo.png" alt="" />
+        <img src="assets/images/brand/logo.png" alt="" />
       </a>
       <p>Real moments. Beautifully remembered.</p>
       <div class="footer-links">
@@ -385,6 +419,9 @@
       <span class="copyright">© 2026 A.J Captures</span>
     </footer>
 
-    <script src="script.js" defer></script>
+    <!-- Classic deferred scripts (no modules) so the page also works when
+         opened directly from disk via file://. -->
+    <script src="assets/js/reveal.js" defer></script>
+    <script src="assets/js/carousel.js" defer></script>
   </body>
 </html>

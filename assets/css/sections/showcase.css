@@ -1,3 +1,26 @@
+/* ==========================================================================
+   Showcase — "Selected Stories" 3D coverflow carousel
+   --------------------------------------------------------------------------
+   Markup contract (see index.html):
+     [data-carousel]            root wrapper
+       [data-carousel-track]    perspective stage
+       [data-carousel-slide]    one <article> per story
+       [data-carousel-prev]     previous button
+       [data-carousel-next]     next button
+       [data-carousel-pause]    autoplay pause/play toggle
+       [data-carousel-dot]      clickable progress segment
+       [data-carousel-current]  numeric counter
+       [data-carousel-live]     screen-reader live region
+   JavaScript (assets/js/carousel.js) assigns data-offset="-2…2" to each
+   slide and toggles .is-active / .is-dragging classes.
+
+   Offset meanings:
+     0   → active centre card
+     ±1  → visible angled side cards (clickable)
+     ±2  → off-stage buffer cards (alpha 0); they provide a hidden slot so
+           the loop can wrap without a card visibly flying across the stage.
+   ========================================================================== */
+
 .showcase {
   position: relative;
   isolation: isolate;
@@ -11,6 +34,7 @@
     linear-gradient(118deg, #2a1a10 0%, #1d120c 38%, #2e1c11 68%, #150e0a 100%);
 }
 
+/* Slow drifting light orb behind the stage */
 .showcase::before {
   content: "";
   position: absolute;
@@ -28,6 +52,7 @@
   animation: showcase-drift 18s ease-in-out infinite alternate;
 }
 
+/* Film-grain overlay */
 .showcase::after {
   content: "";
   position: absolute;
@@ -45,6 +70,8 @@
   width: min(1240px, 88%);
   margin: 0 auto;
 }
+
+/* ---------- Header row: title + counter + controls ---------- */
 
 .showcase-head {
   display: flex;
@@ -199,6 +226,10 @@
   margin-top: clamp(34px, 4.6vw, 54px);
 }
 
+/* ---------- Stage ---------- */
+
+/* --slide-w scales the whole stage (cards keep a 4:5 portrait ratio).
+   --drag-x is written by JS during a pointer drag and springs back to 0px. */
 .carousel-track {
   --slide-w: clamp(252px, 29vw, 404px);
   --drag-x: 0px;
@@ -219,6 +250,9 @@
   cursor: grabbing;
 }
 
+/* Each slide is centred with (50%, 50%) and shifted in 3D space using the
+   custom properties set per data-offset below. Changing an offset animates
+   transform / opacity / filter, which produces the coverflow motion. */
 .carousel-slide {
   --x: 0%;
   --y: 0%;
@@ -311,6 +345,8 @@
   transition: none;
 }
 
+/* ---------- Slide media ---------- */
+
 .slide-frame {
   position: absolute;
   inset: 0;
@@ -340,6 +376,8 @@
   -webkit-user-drag: none;
 }
 
+/* Ken Burns zoom/pan. Runs only on the active slide and alternates
+   direction for even-numbered cards to keep the motion feeling organic. */
 .carousel-slide[data-offset="0"] .slide-frame img {
   animation: kenburns-a 7.6s cubic-bezier(0.25, 0.4, 0.25, 1) both;
 }
@@ -372,6 +410,8 @@
   transition: opacity 700ms ease;
 }
 
+/* Caption stays hidden on side cards and rises in on the active card.
+   The index and title sit inside the card so they travel with the 3D motion. */
 .slide-caption {
   position: absolute;
   left: 0;
@@ -422,6 +462,8 @@
   letter-spacing: -0.6px;
 }
 
+/* ---------- Footer: segmented progress + interaction hint ---------- */
+
 .carousel-footer {
   display: flex;
   align-items: center;
@@ -469,6 +511,8 @@
   background: rgb(255 255 255 / 32%);
 }
 
+/* The gold fill is driven by JS (scaleX from 0 → 1 over the autoplay
+   interval); the base line stays visible on every segment. */
 .progress-fill {
   position: absolute;
   top: 50%;
@@ -509,6 +553,10 @@
   transform: translateX(3px);
 }
 
+/* ---------- Scroll reveal ----------
+   Reveal elements start hidden only when JavaScript is available (.js is
+   added by the inline script in <head>), so content never disappears for
+   no-JS visitors. assets/js/reveal.js adds .is-visible. */
 .js .reveal {
   opacity: 0;
   transform: translateY(28px);
@@ -528,10 +576,14 @@
   transition-property: transform, opacity, filter, box-shadow;
 }
 
+/* Breathing room before the light Services section */
 .showcase + .services {
   padding-top: clamp(78px, 8.5vw, 112px);
 }
 
+/* ---------- Keyframes ---------- */
+
+/* Ambient glow orb */
 @keyframes showcase-drift {
   from {
     opacity: 0.6;
@@ -561,6 +613,8 @@
   }
 }
 
+/* Reduced-motion overrides: show revealed content immediately and freeze
+   decorative/ken-burns motion. Autoplay itself is disabled in JS. */
 @media (prefers-reduced-motion: reduce) {
   .js .reveal {
     opacity: 1;

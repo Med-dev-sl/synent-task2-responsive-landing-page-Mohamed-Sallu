@@ -1,9 +1,14 @@
+/* ==========================================================================
+   Intro — centered editorial statement between the hero and showcase
+   ========================================================================== */
+
 .intro {
   padding: 105px 0 112px;
   text-align: center;
   animation: section-arrive 800ms 200ms both;
 }
 
+/* Tighter bottom spacing when the showcase follows the intro */
 .intro--compact {
   padding-bottom: 72px;
 }

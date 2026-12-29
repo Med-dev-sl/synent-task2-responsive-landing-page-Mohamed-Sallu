@@ -1,3 +1,7 @@
+/* ==========================================================================
+   Contact — dark call-to-action band with email / WhatsApp / phone links
+   ========================================================================== */
+
 .contact {
   min-height: 375px;
   display: grid;
@@ -33,6 +37,7 @@
   color: #d2b88f;
 }
 
+/* Outline button variant on the dark contact band */
 .button-outline {
   border: 1px solid #948a7b;
   color: white;

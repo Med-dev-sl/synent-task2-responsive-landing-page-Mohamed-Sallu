@@ -1,13 +1,28 @@
+/* ==========================================================================
+   Base — design tokens, reset, typography defaults & shared utilities
+   --------------------------------------------------------------------------
+   Change brand colours, fonts and motion defaults here. Everything else in
+   the project consumes these custom properties.
+   ========================================================================== */
+
 :root {
   color-scheme: light;
-  --ink: #282520;
-  --muted: #77736b;
-  --paper: #f7f5f0;
-  --accent: #c3a77a;
+
+  /* Brand palette */
+  --ink: #282520;        /* Primary dark text */
+  --muted: #77736b;      /* Secondary body copy */
+  --paper: #f7f5f0;      /* Warm off-white page background */
+  --accent: #c3a77a;     /* Muted gold used for lines, icons & highlights */
+
+  /* Type stacks (loaded from Google Fonts in index.html) */
   --serif: "Playfair Display", Georgia, serif;
   --sans: "DM Sans", Arial, sans-serif;
+
+  /* Reusable film-grain texture (SVG noise) layered over dark sections */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
 }
+
+/* ---------- Reset & document defaults ---------- */
 
 * {
   box-sizing: border-box;
@@ -37,6 +52,9 @@ p {
   margin-top: 0;
 }
 
+/* ---------- Shared components ---------- */
+
+/* Small uppercase label with a short gold rule at the start */
 .eyebrow {
   margin: 0 0 24px;
   color: #e0d3bd;
@@ -53,11 +71,14 @@ p {
   background: var(--accent);
 }
 
+/* Eyebrow variant for light backgrounds */
 .eyebrow-dark {
   margin-bottom: 18px;
   color: #967e5c;
 }
 
+/* Base button. Visual variants (.button-light, .button-outline) live in
+   the sections that need them. */
 .button {
   min-height: 48px;
   display: inline-flex;
@@ -77,11 +98,13 @@ p {
   margin-left: 15px;
 }
 
+/* Centered content column used by text-based sections */
 .section-wrap {
   width: min(1100px, 85%);
   margin: 0 auto;
 }
 
+/* Visually hidden, still announced by screen readers (e.g. live regions) */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -94,6 +117,9 @@ p {
   border: 0;
 }
 
+/* ---------- Reduced-motion fallback ----------
+   Disables smooth scrolling and shortens all animations/transitions while
+   keeping the final visual state intact. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

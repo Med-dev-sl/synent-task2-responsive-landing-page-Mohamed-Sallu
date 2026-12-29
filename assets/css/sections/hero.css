@@ -1,3 +1,16 @@
+/* ==========================================================================
+   Hero — full-bleed opening section
+   --------------------------------------------------------------------------
+   Layering (back to front):
+     .hero-image (z0)  → photo, masked into the brown gradient on its left
+     .hero::before (z1) → slow ambient glow
+     .hero-shade (z1)  → left-weighted gradient for readable copy
+     .hero::after (z2)  → film grain
+     content / captions (z3)
+   ========================================================================== */
+
+/* Thick warm-brown gradient block on the left of the hero. The photo fades
+   into it via a mask, so there is no hard vertical seam. */
 .hero {
   min-height: min(720px, calc(100svh - 82px));
   position: relative;
@@ -13,6 +26,7 @@
     linear-gradient(102deg, #5d3a20 0%, #442a18 28%, #2c1b11 54%, #1d120c 78%, #150e0a 100%);
 }
 
+/* Soft moving glow over the gradient panel */
 .hero::before {
   content: "";
   position: absolute;
@@ -26,6 +40,7 @@
   animation: hero-glow 14s ease-in-out infinite alternate;
 }
 
+/* Film-grain overlay for a subtle analog texture */
 .hero::after {
   content: "";
   position: absolute;
@@ -45,6 +60,8 @@
   height: 100%;
 }
 
+/* Photo sits on the right 86% of the hero and feathers out to transparent
+   over the left gradient. object-position keeps faces in frame. */
 .hero-image {
   left: auto;
   right: 0;
@@ -70,6 +87,8 @@
     image-drift 24s ease-in-out 1.4s infinite alternate;
 }
 
+/* Gradient overlay: strongest brown on the left, clearing over the photo,
+   with a soft vignette along the bottom for caption legibility. */
 .hero-shade {
   z-index: 1;
   pointer-events: none;
@@ -107,6 +126,7 @@
   font-weight: 500;
 }
 
+/* Gold gradient text treatment for the italic accent word */
 .hero h1 em {
   background: linear-gradient(100deg, #f1ddbd 0%, #d7bd94 46%, #c19f6d 100%);
   -webkit-background-clip: text;
@@ -165,6 +185,8 @@
   margin: 0 9px 3px 0;
   background: var(--accent);
 }
+
+/* ---------- Hero motion ---------- */
 
 @keyframes hero-glow {
   from {
