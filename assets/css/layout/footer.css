@@ -24,6 +24,13 @@
   font-size: 9px;
 }
 
+.footer-address {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-soft);
+  letter-spacing: 0.3px;
+}
+
 .footer-links {
   display: flex;
   gap: 20px;

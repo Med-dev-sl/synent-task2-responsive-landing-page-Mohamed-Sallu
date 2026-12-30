@@ -72,6 +72,13 @@ test.describe("A.J Captures landing page", () => {
     expect(consoleErrors).toEqual([]);
   });
 
+  test("shows the business address in the contact section and footer", async ({ page }) => {
+    await gotoSite(page);
+    const address = "Plaza Hangha Road, Kenema, Sierra Leone";
+    await expect(page.locator("#contact address.contact-address")).toContainText(address);
+    await expect(page.locator("footer .footer-address")).toHaveText(address);
+  });
+
   test("desktop header keeps the inline nav and avoids horizontal overflow", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await gotoSite(page);

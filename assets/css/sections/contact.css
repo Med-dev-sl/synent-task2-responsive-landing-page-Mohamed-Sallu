@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Contact — dark call-to-action band with email / WhatsApp / phone links
+   Contact — dark call-to-action band with address and contact links
    ========================================================================== */
 
 .contact {
@@ -21,9 +21,30 @@
 }
 
 .contact h2 {
-  margin-bottom: 27px;
+  margin-bottom: 18px;
   font: 500 clamp(37px, 5vw, 59px)/1.12 var(--serif);
   letter-spacing: -1.8px;
+}
+
+.contact-address {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  margin: 0 auto 27px;
+  color: var(--cream-bright);
+  font-size: 11px;
+  font-style: normal;
+  line-height: 1.5;
+  letter-spacing: 0.4px;
+}
+
+.contact-address-label {
+  color: var(--accent-soft);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
 .contact-actions {

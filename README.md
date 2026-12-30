@@ -279,8 +279,8 @@ every push to `main` and every pull request.
 | Portfolio carousel | `section.showcase#portfolio`   | `sections/showcase.css`                 | Root hook `[data-carousel]`; contains all slides and controls                                                                                 |
 | Packages           | `section.packages#packages`    | `sections/packages.css`                 | Three collections, 11 `.package-card` articles, static WhatsApp order links                                                                   |
 | Services           | `section.services#services`    | `sections/services.css`                 | Four `.service-card` articles in a grid                                                                                                       |
-| Contact            | `section.contact#contact`      | `sections/contact.css`                  | Email, WhatsApp, and phone actions                                                                                                            |
-| Footer             | `footer.site-footer`           | `layout/footer.css`                     | Logo, tagline, quick links, copyright                                                                                                         |
+| Contact            | `section.contact#contact`      | `sections/contact.css`                  | Business address, email, WhatsApp, and phone actions                                                                                          |
+| Footer             | `footer.site-footer`           | `layout/footer.css`                     | Logo, tagline, business address, quick links, copyright                                                                                       |
 
 The header and footer are not sticky; navigation anchors scroll smoothly thanks
 to `scroll-behavior: smooth` in `base.css`.
@@ -335,9 +335,16 @@ Shared design tokens live in `assets/css/base/base.css`:
 
 All copy is plain HTML in `index.html`. Contact details appear in three places:
 
-- `section.contact` — Email (`mailto:`), WhatsApp (`https://wa.me/...`), and
-  Call (`tel:`) buttons.
-- `footer.site-footer` — quick links repeating the same destinations.
+- `section.contact` — the business address (`<address class="contact-address">`),
+  plus Email (`mailto:`), WhatsApp (`https://wa.me/...`), and Call (`tel:`)
+  buttons.
+- `footer.site-footer` — the address and quick links repeating the same
+  destinations.
+
+The address is **Plaza Hangha Road, Kenema, Sierra Leone**. It appears in both
+`section.contact` and the footer; search `index.html` for `Plaza Hangha Road`
+to update both places if the business moves.
+
 - `section.packages#packages` — each order button repeats the WhatsApp number
   with a prefilled package message.
 
