@@ -588,11 +588,6 @@
   transition-property: transform, opacity, filter, box-shadow;
 }
 
-/* Breathing room before the light Services section */
-.showcase + .services {
-  padding-top: clamp(78px, 8.5vw, 112px);
-}
-
 /* ---------- Keyframes ---------- */
 
 /* Ambient glow orb */

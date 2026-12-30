@@ -5,7 +5,7 @@
   Structure:
     <head>      fonts, stylesheet entry, JS feature flag
     <header>    brand logo, primary nav, "Let's create" CTA
-    <main>      hero → intro → portfolio carousel → services → contact
+    <main>      hero → intro → portfolio carousel → packages → services → contact
     <footer>    brand, tagline, quick links, copyright
   See README.md for the full project guide and customization notes.
 -->
@@ -67,8 +67,9 @@
 
       <nav class="main-nav" id="site-menu" aria-label="Main navigation">
         <a href="#portfolio"><span class="nav-index" aria-hidden="true">01</span>Portfolio</a>
-        <a href="#services"><span class="nav-index" aria-hidden="true">02</span>Services</a>
-        <a href="#contact"><span class="nav-index" aria-hidden="true">03</span>Contact</a>
+        <a href="#packages"><span class="nav-index" aria-hidden="true">02</span>Packages</a>
+        <a href="#services"><span class="nav-index" aria-hidden="true">03</span>Services</a>
+        <a href="#contact"><span class="nav-index" aria-hidden="true">04</span>Contact</a>
         <!-- Mobile-only CTA shown inside the drawer (desktop uses .header-cta) -->
         <a class="nav-cta" href="#contact">Let's create <span aria-hidden="true">↗</span></a>
         <p class="nav-footnote" aria-hidden="true">
@@ -450,6 +451,318 @@
 
           <!-- Screen-reader announcement updated whenever the slide changes. -->
           <p class="sr-only" aria-live="polite" data-carousel-live></p>
+        </div>
+      </section>
+
+      <!-- ==================== Packages & pricing ====================
+         Each package card's order link is a plain WhatsApp deep link with the
+         category, package name and price prefilled in the message (see README). -->
+      <section class="packages" id="packages" aria-labelledby="packages-title">
+        <div class="packages-inner">
+          <div class="packages-head reveal">
+            <p class="eyebrow eyebrow-dark">COLLECTIONS &amp; PRICING</p>
+            <h2 id="packages-title">Packages for every <em>moment.</em></h2>
+            <p class="packages-lede">
+              Thoughtfully curated photography and videography collections — from intimate
+              pre-wedding sessions to the full celebration. Choose your package and order directly
+              on WhatsApp.
+            </p>
+          </div>
+
+          <div class="package-groups">
+            <div class="package-group reveal">
+              <div class="package-group-head">
+                <p class="package-group-kicker">PREMIUM MOMENTS • BEAUTIFULLY CAPTURED</p>
+                <h3 id="packages-pre-wedding">Pre-Wedding</h3>
+              </div>
+              <ul class="package-grid">
+                <li class="package-item">
+                  <article class="package-card">
+                    <h4>Basic</h4>
+                    <p class="package-price"><span class="package-currency">SLE</span> 1,500</p>
+                    <p class="package-includes">Includes</p>
+                    <ul class="package-features">
+                      <li>15 Edited Photos</li>
+                      <li>1 Medium Frame</li>
+                      <li>1 Reel Video</li>
+                      <li>Online Delivery</li>
+                    </ul>
+                    <a
+                      class="package-order"
+                      href="https://wa.me/23278194890?text=Hello%20A.J%20Captures%2C%20I%20would%20like%20to%20order%20the%20Pre-Wedding%20Basic%20package%20%28SLE%201%2C500%29.%20Please%20let%20me%20know%20the%20next%20steps."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Order the Pre-Wedding Basic package via WhatsApp"
+                    >
+                      Order via WhatsApp <span aria-hidden="true">↗</span>
+                    </a>
+                  </article>
+                </li>
+                <li class="package-item">
+                  <article class="package-card">
+                    <h4>Standard</h4>
+                    <p class="package-price"><span class="package-currency">SLE</span> 2,500</p>
+                    <p class="package-includes">Includes</p>
+                    <ul class="package-features">
+                      <li>30 Edited Photos</li>
+                      <li>1 Large Frame</li>
+                      <li>2 Reel Videos</li>
+                      <li>Creative Posing &amp; Direction</li>
+                      <li>Online Delivery</li>
+                    </ul>
+                    <a
+                      class="package-order"
+                      href="https://wa.me/23278194890?text=Hello%20A.J%20Captures%2C%20I%20would%20like%20to%20order%20the%20Pre-Wedding%20Standard%20package%20%28SLE%202%2C500%29.%20Please%20let%20me%20know%20the%20next%20steps."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Order the Pre-Wedding Standard package via WhatsApp"
+                    >
+                      Order via WhatsApp <span aria-hidden="true">↗</span>
+                    </a>
+                  </article>
+                </li>
+                <li class="package-item">
+                  <article class="package-card">
+                    <h4>Premium</h4>
+                    <p class="package-price"><span class="package-currency">SLE</span> 4,000</p>
+                    <p class="package-includes">Includes</p>
+                    <ul class="package-features">
+                      <li>50 Edited Photos</li>
+                      <li>2 Premium Frames</li>
+                      <li>3 Reel Videos</li>
+                      <li>Creative Concept &amp; Posing Direction</li>
+                      <li>Online Delivery</li>
+                    </ul>
+                    <a
+                      class="package-order"
+                      href="https://wa.me/23278194890?text=Hello%20A.J%20Captures%2C%20I%20would%20like%20to%20order%20the%20Pre-Wedding%20Premium%20package%20%28SLE%204%2C000%29.%20Please%20let%20me%20know%20the%20next%20steps."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Order the Pre-Wedding Premium package via WhatsApp"
+                    >
+                      Order via WhatsApp <span aria-hidden="true">↗</span>
+                    </a>
+                  </article>
+                </li>
+                <li class="package-item">
+                  <article class="package-card">
+                    <h4>Luxury</h4>
+                    <p class="package-price"><span class="package-currency">SLE</span> 6,000</p>
+                    <p class="package-includes">Includes</p>
+                    <ul class="package-features">
+                      <li>70+ Edited Photos</li>
+                      <li>2 Premium Frames</li>
+                      <li>5 Reel Videos</li>
+                      <li>Cinematic Pre-Wedding Highlight Video</li>
+                      <li>Creative Concept Planning</li>
+                      <li>Priority Delivery</li>
+                    </ul>
+                    <a
+                      class="package-order"
+                      href="https://wa.me/23278194890?text=Hello%20A.J%20Captures%2C%20I%20would%20like%20to%20order%20the%20Pre-Wedding%20Luxury%20package%20%28SLE%206%2C000%29.%20Please%20let%20me%20know%20the%20next%20steps."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Order the Pre-Wedding Luxury package via WhatsApp"
+                    >
+                      Order via WhatsApp <span aria-hidden="true">↗</span>
+                    </a>
+                  </article>
+                </li>
+              </ul>
+            </div>
+
+            <div class="package-group reveal">
+              <div class="package-group-head">
+                <p class="package-group-kicker">YOUR WEDDING STORY • CAPTURED WITH CARE</p>
+                <h3 id="packages-wedding">Wedding</h3>
+              </div>
+              <ul class="package-grid">
+                <li class="package-item">
+                  <article class="package-card">
+                    <h4>Basic</h4>
+                    <p class="package-price"><span class="package-currency">SLE</span> 4,000</p>
+                    <p class="package-includes">Includes</p>
+                    <ul class="package-features">
+                      <li>Traditional Wedding Coverage</li>
+                      <li>Photography</li>
+                      <li>30 Edited Photos</li>
+                      <li>1 Medium Frame</li>
+                      <li>Online Delivery</li>
+                    </ul>
+                    <a
+                      class="package-order"
+                      href="https://wa.me/23278194890?text=Hello%20A.J%20Captures%2C%20I%20would%20like%20to%20order%20the%20Wedding%20Basic%20package%20%28SLE%204%2C000%29.%20Please%20let%20me%20know%20the%20next%20steps."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Order the Wedding Basic package via WhatsApp"
+                    >
+                      Order via WhatsApp <span aria-hidden="true">↗</span>
+                    </a>
+                  </article>
+                </li>
+                <li class="package-item">
+                  <article class="package-card">
+                    <h4>Standard</h4>
+                    <p class="package-price"><span class="package-currency">SLE</span> 6,000</p>
+                    <p class="package-includes">Includes</p>
+                    <ul class="package-features">
+                      <li>Traditional Wedding Coverage</li>
+                      <li>White Wedding Coverage</li>
+                      <li>Photography</li>
+                      <li>60 Edited Photos</li>
+                      <li>1 Large Frame</li>
+                      <li>2 Reel Videos</li>
+                      <li>Online Delivery</li>
+                    </ul>
+                    <a
+                      class="package-order"
+                      href="https://wa.me/23278194890?text=Hello%20A.J%20Captures%2C%20I%20would%20like%20to%20order%20the%20Wedding%20Standard%20package%20%28SLE%206%2C000%29.%20Please%20let%20me%20know%20the%20next%20steps."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Order the Wedding Standard package via WhatsApp"
+                    >
+                      Order via WhatsApp <span aria-hidden="true">↗</span>
+                    </a>
+                  </article>
+                </li>
+                <li class="package-item">
+                  <article class="package-card">
+                    <h4>Premium</h4>
+                    <p class="package-price"><span class="package-currency">SLE</span> 10,000</p>
+                    <p class="package-includes">Includes</p>
+                    <ul class="package-features">
+                      <li>Traditional Wedding Coverage</li>
+                      <li>White Wedding Coverage</li>
+                      <li>Photography &amp; Videography</li>
+                      <li>100 Edited Photos</li>
+                      <li>2 Premium Frames</li>
+                      <li>3 Reel Videos</li>
+                      <li>Wedding Highlight Video</li>
+                      <li>Online Delivery</li>
+                    </ul>
+                    <a
+                      class="package-order"
+                      href="https://wa.me/23278194890?text=Hello%20A.J%20Captures%2C%20I%20would%20like%20to%20order%20the%20Wedding%20Premium%20package%20%28SLE%2010%2C000%29.%20Please%20let%20me%20know%20the%20next%20steps."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Order the Wedding Premium package via WhatsApp"
+                    >
+                      Order via WhatsApp <span aria-hidden="true">↗</span>
+                    </a>
+                  </article>
+                </li>
+                <li class="package-item">
+                  <article class="package-card">
+                    <h4>Luxury</h4>
+                    <p class="package-price"><span class="package-currency">SLE</span> 15,000</p>
+                    <p class="package-includes">Includes</p>
+                    <ul class="package-features">
+                      <li>Traditional &amp; White Wedding Coverage</li>
+                      <li>Photography &amp; Videography</li>
+                      <li>Pre-Wedding Photoshoot</li>
+                      <li>150 Edited Photos</li>
+                      <li>2 Premium Frames</li>
+                      <li>5 Reel Videos</li>
+                      <li>Full Wedding Highlight Video</li>
+                      <li>Wedding Invitation Design</li>
+                      <li>Large Wedding Banner</li>
+                      <li>Priority Delivery</li>
+                    </ul>
+                    <a
+                      class="package-order"
+                      href="https://wa.me/23278194890?text=Hello%20A.J%20Captures%2C%20I%20would%20like%20to%20order%20the%20Wedding%20Luxury%20package%20%28SLE%2015%2C000%29.%20Please%20let%20me%20know%20the%20next%20steps."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Order the Wedding Luxury package via WhatsApp"
+                    >
+                      Order via WhatsApp <span aria-hidden="true">↗</span>
+                    </a>
+                  </article>
+                </li>
+              </ul>
+            </div>
+
+            <div class="package-group reveal">
+              <div class="package-group-head">
+                <p class="package-group-kicker">LITTLE MOMENTS • LIFETIME MEMORIES</p>
+                <h3 id="packages-naming-ceremony">Naming Ceremony</h3>
+              </div>
+              <ul class="package-grid package-grid--three">
+                <li class="package-item">
+                  <article class="package-card">
+                    <h4>Basic</h4>
+                    <p class="package-price"><span class="package-currency">SLE</span> 1,500</p>
+                    <p class="package-includes">Includes</p>
+                    <ul class="package-features">
+                      <li>Naming Ceremony Coverage</li>
+                      <li>Photography</li>
+                      <li>15 Edited Photos</li>
+                      <li>1 Medium Frame</li>
+                      <li>Online Delivery</li>
+                    </ul>
+                    <a
+                      class="package-order"
+                      href="https://wa.me/23278194890?text=Hello%20A.J%20Captures%2C%20I%20would%20like%20to%20order%20the%20Naming%20Ceremony%20Basic%20package%20%28SLE%201%2C500%29.%20Please%20let%20me%20know%20the%20next%20steps."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Order the Naming Ceremony Basic package via WhatsApp"
+                    >
+                      Order via WhatsApp <span aria-hidden="true">↗</span>
+                    </a>
+                  </article>
+                </li>
+                <li class="package-item">
+                  <article class="package-card">
+                    <h4>Standard</h4>
+                    <p class="package-price"><span class="package-currency">SLE</span> 2,500</p>
+                    <p class="package-includes">Includes</p>
+                    <ul class="package-features">
+                      <li>Naming Ceremony Coverage</li>
+                      <li>Photography</li>
+                      <li>30 Edited Photos</li>
+                      <li>1 Large Frame</li>
+                      <li>1 Reel Video</li>
+                      <li>Online Delivery</li>
+                    </ul>
+                    <a
+                      class="package-order"
+                      href="https://wa.me/23278194890?text=Hello%20A.J%20Captures%2C%20I%20would%20like%20to%20order%20the%20Naming%20Ceremony%20Standard%20package%20%28SLE%202%2C500%29.%20Please%20let%20me%20know%20the%20next%20steps."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Order the Naming Ceremony Standard package via WhatsApp"
+                    >
+                      Order via WhatsApp <span aria-hidden="true">↗</span>
+                    </a>
+                  </article>
+                </li>
+                <li class="package-item">
+                  <article class="package-card">
+                    <h4>Premium</h4>
+                    <p class="package-price"><span class="package-currency">SLE</span> 4,000</p>
+                    <p class="package-includes">Includes</p>
+                    <ul class="package-features">
+                      <li>Full Naming Ceremony Coverage</li>
+                      <li>Photography &amp; Videography</li>
+                      <li>50 Edited Photos</li>
+                      <li>2 Premium Frames</li>
+                      <li>2 Reel Videos</li>
+                      <li>Highlight Video</li>
+                      <li>Online Delivery</li>
+                    </ul>
+                    <a
+                      class="package-order"
+                      href="https://wa.me/23278194890?text=Hello%20A.J%20Captures%2C%20I%20would%20like%20to%20order%20the%20Naming%20Ceremony%20Premium%20package%20%28SLE%204%2C000%29.%20Please%20let%20me%20know%20the%20next%20steps."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Order the Naming Ceremony Premium package via WhatsApp"
+                    >
+                      Order via WhatsApp <span aria-hidden="true">↗</span>
+                    </a>
+                  </article>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 

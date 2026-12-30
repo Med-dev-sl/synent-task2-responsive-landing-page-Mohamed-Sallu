@@ -1,0 +1,231 @@
+/* ==========================================================================
+   Packages — structured pricing collections with WhatsApp order links
+   --------------------------------------------------------------------------
+   Markup contract (see index.html):
+     section.packages#packages        full-bleed light section
+       .packages-inner                centred content column
+       .packages-head                 eyebrow, title and intro copy
+       .package-group                 one collection (Pre-Wedding, Wedding, …)
+         .package-group-head          tagline + h3 category title
+         ul.package-grid              cards (4-col desktop / 2 tablet / 1 phone)
+           article.package-card       name, price, includes list, order button
+             a.package-order          WhatsApp deep link with prefilled message
+
+   Order links are plain static URLs, so they work without JavaScript and
+   open WhatsApp with the exact package already selected.
+   ========================================================================== */
+
+.packages {
+  padding: 108px 0 112px;
+  background:
+    radial-gradient(58% 30% at 86% 0%, rgb(var(--accent-rgb) / 14%), transparent 68%),
+    linear-gradient(180deg, #faf7f1 0%, var(--paper) 58%);
+}
+
+.packages-inner {
+  width: min(1180px, 88%);
+  margin: 0 auto;
+}
+
+/* ---------- Section intro ---------- */
+
+.packages-head {
+  max-width: 640px;
+  margin-bottom: 56px;
+}
+
+.packages-head h2 {
+  margin-bottom: 18px;
+  font: 500 clamp(38px, 4.6vw, 56px) / 1.08 var(--serif);
+  letter-spacing: -1.4px;
+}
+
+.packages-head h2 em {
+  color: var(--accent-ink);
+}
+
+.packages-lede {
+  max-width: 530px;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* ---------- Collections ---------- */
+
+.package-groups {
+  display: grid;
+  gap: 64px;
+}
+
+.package-group-head {
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.package-group-kicker {
+  margin-bottom: 8px;
+  color: var(--accent-ink);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.package-group-head h3 {
+  margin-bottom: 0;
+  font: 500 clamp(28px, 3vw, 36px) / 1.1 var(--serif);
+  letter-spacing: -0.6px;
+}
+
+.package-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Three-package collections fill the row evenly on desktop */
+.package-grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.package-item {
+  display: flex;
+}
+
+/* ---------- Package card ---------- */
+
+.package-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 25px 22px 22px;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--accent);
+  background: var(--paper);
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.package-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-strong);
+  border-top-color: var(--accent-ink);
+  background: #fbf8f2;
+  box-shadow: 0 20px 44px -30px rgb(40 37 32 / 38%);
+}
+
+.package-card h4 {
+  margin-bottom: 0;
+  font: 500 23px / 1.2 var(--serif);
+}
+
+.package-price {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin: 12px 0 0;
+  font: 500 31px / 1 var(--serif);
+  letter-spacing: -0.4px;
+}
+
+.package-currency {
+  color: var(--accent-ink);
+  font: 600 9px / 1 var(--sans);
+  letter-spacing: 1.8px;
+}
+
+.package-includes {
+  margin: 22px 0 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--accent-ink);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.package-features {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.package-features li {
+  position: relative;
+  padding-left: 19px;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.55;
+}
+
+/* Small gold check mark drawn with borders (decorative, hidden from AT) */
+.package-features li::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 2px;
+  width: 5px;
+  height: 9px;
+  border-right: 1.5px solid var(--accent-ink);
+  border-bottom: 1.5px solid var(--accent-ink);
+  transform: rotate(45deg);
+}
+
+/* ---------- Order button ---------- */
+
+.package-order {
+  min-height: 43px;
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 15px;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    transform var(--duration-fast) ease;
+}
+
+.package-order span {
+  color: var(--accent-ink);
+  font-size: 12px;
+  transition:
+    color var(--duration-fast) ease,
+    transform var(--duration-fast) ease;
+}
+
+.package-order:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+  transform: translateY(-2px);
+}
+
+.package-order:hover span {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+.package-order:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 3px;
+}

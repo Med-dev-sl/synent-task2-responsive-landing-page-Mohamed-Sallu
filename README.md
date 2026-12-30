@@ -1,8 +1,9 @@
 # A.J Captures — Responsive Landing Page
 
 A warm, editorial single-page website for a photography studio. It pairs a
-cinematic gradient hero with a 3D coverflow portfolio carousel, service
-overview, and direct contact options. Built with hand-written HTML, CSS, and
+cinematic gradient hero with a 3D coverflow portfolio carousel, a structured
+packages and pricing section with WhatsApp ordering, a service overview, and
+direct contact options. Built with hand-written HTML, CSS, and
 vanilla JavaScript — no framework or build step is needed at runtime. Optional
 dev-only npm tooling adds formatting, linting, validation, and browser tests.
 
@@ -21,6 +22,7 @@ dev-only npm tooling adds formatting, linting, validation, and browser tests.
 7. [Customization guide](#customization-guide)
    - [Brand tokens & typography](#brand-tokens--typography)
    - [Editing text and contact links](#editing-text-and-contact-links)
+   - [Package pricing & WhatsApp orders](#package-pricing--whatsapp-orders)
    - [Images](#images)
    - [The "Selected Stories" carousel](#the-selected-stories-carousel)
    - [Scroll reveal animations](#scroll-reveal-animations)
@@ -65,14 +67,22 @@ serve the folder from any static host (GitHub Pages, Netlify, Vercel, S3, …).
 - **Complete carousel controls** — autoplay with segmented progress bar,
   pause/play toggle, previous/next buttons, clickable progress segments,
   clickable side cards, keyboard arrows, and pointer drag / touch swipe.
+- **Packages & pricing** — 11 packages across Pre-Wedding, Wedding, and
+  Naming Ceremony collections, laid out as scannable cards with prices in SLE
+  and a clear list of what each tier includes.
+- **WhatsApp order buttons** — every package card ends with a standard **Order
+  via WhatsApp** button whose static `wa.me` link opens a chat with the
+  collection, package name, and price prefilled, so the selected package is
+  sent automatically.
 - **Smart autoplay pausing** — pauses on mouse hover, keyboard focus, while
   dragging, when scrolled out of view, or when the browser tab is hidden.
 - **Scroll reveal animations** — showcase heading and carousel animate in via
   `IntersectionObserver`; content remains visible if JavaScript is unavailable.
 - **Stylish mobile menu** — at ≤ 760 px the inline nav becomes a slide-in
-  espresso drawer with gold index numbers, staggered serif links, a blurred
-  page scrim, and a two-line hamburger that morphs into a close icon. The page
-  behind it is marked `inert` for keyboard and screen-reader users.
+  espresso drawer with gold index numbers, staggered serif links (Portfolio,
+  Packages, Services, Contact), a blurred page scrim, and a two-line hamburger
+  that morphs into a close icon. The page behind it is marked `inert` for
+  keyboard and screen-reader users.
 - **Brand favicon** — the A.J Captures logo is linked as the browser tab and
   Apple touch icon (`assets/images/brand/favicon.png`, 180×180, ~10 KB).
 - **Responsive layout** — tested from 320 px phones to 1440 px+ desktops using
@@ -109,6 +119,7 @@ serve the folder from any static host (GitHub Pages, Netlify, Vercel, S3, …).
 Responsive_Landing_Page/
 ├── index.html                     # Single page: markup, comments, script tags
 ├── README.md                      # This guide
+├── packages.md                    # Source package list used to build the pricing section
 ├── robots.txt                     # Allow all crawlers (add sitemap when domain is known)
 ├── package.json                   # Dev-only npm scripts and dependencies
 ├── package-lock.json              # Exact dependency versions for CI / npm ci
@@ -139,6 +150,7 @@ Responsive_Landing_Page/
     │   │   ├── hero.css           # Hero gradient, mask, glow, grain, entrance motion
     │   │   ├── intro.css          # Centered intro statement
     │   │   ├── showcase.css       # Carousel: 3D coverflow, controls, progress, reveals
+    │   │   ├── packages.css       # Collections, pricing cards, WhatsApp order buttons
     │   │   ├── services.css       # Four service cards
     │   │   └── contact.css        # Dark contact call-to-action band
     │   └── responsive.css         # Page layout breakpoint overrides (980 / 760 / 440 px)
@@ -259,15 +271,16 @@ every push to `main` and every pull request.
 
 `index.html` is commented with section banners. Top to bottom:
 
-| Section            | Element / id                   | Stylesheet                              | Notes                                                                                                                            |
-| ------------------ | ------------------------------ | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Header             | `.site-header`                 | `layout/header.css` + `layout/menu.css` | Logo links to `#`; inline nav + CTA on desktop, hamburger drawer at ≤ 760 px; nav links to `#portfolio`, `#services`, `#contact` |
-| Hero               | `section.hero#work`            | `sections/hero.css`                     | Photo + gradient panel, headline, CTA to `#contact`                                                                              |
-| Intro              | `section.intro.intro--compact` | `sections/intro.css`                    | `intro--compact` reduces bottom spacing before the showcase                                                                      |
-| Portfolio carousel | `section.showcase#portfolio`   | `sections/showcase.css`                 | Root hook `[data-carousel]`; contains all slides and controls                                                                    |
-| Services           | `section.services#services`    | `sections/services.css`                 | Four `.service-card` articles in a grid                                                                                          |
-| Contact            | `section.contact#contact`      | `sections/contact.css`                  | Email, WhatsApp, and phone actions                                                                                               |
-| Footer             | `footer.site-footer`           | `layout/footer.css`                     | Logo, tagline, quick links, copyright                                                                                            |
+| Section            | Element / id                   | Stylesheet                              | Notes                                                                                                                                         |
+| ------------------ | ------------------------------ | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Header             | `.site-header`                 | `layout/header.css` + `layout/menu.css` | Logo links to `#`; inline nav + CTA on desktop, hamburger drawer at ≤ 760 px; nav links to `#portfolio`, `#packages`, `#services`, `#contact` |
+| Hero               | `section.hero#work`            | `sections/hero.css`                     | Photo + gradient panel, headline, CTA to `#contact`                                                                                           |
+| Intro              | `section.intro.intro--compact` | `sections/intro.css`                    | `intro--compact` reduces bottom spacing before the showcase                                                                                   |
+| Portfolio carousel | `section.showcase#portfolio`   | `sections/showcase.css`                 | Root hook `[data-carousel]`; contains all slides and controls                                                                                 |
+| Packages           | `section.packages#packages`    | `sections/packages.css`                 | Three collections, 11 `.package-card` articles, static WhatsApp order links                                                                   |
+| Services           | `section.services#services`    | `sections/services.css`                 | Four `.service-card` articles in a grid                                                                                                       |
+| Contact            | `section.contact#contact`      | `sections/contact.css`                  | Email, WhatsApp, and phone actions                                                                                                            |
+| Footer             | `footer.site-footer`           | `layout/footer.css`                     | Logo, tagline, quick links, copyright                                                                                                         |
 
 The header and footer are not sticky; navigation anchors scroll smoothly thanks
 to `scroll-behavior: smooth` in `base.css`.
@@ -320,16 +333,65 @@ Shared design tokens live in `assets/css/base/base.css`:
 
 ### Editing text and contact links
 
-All copy is plain HTML in `index.html`. Contact details appear in two places:
+All copy is plain HTML in `index.html`. Contact details appear in three places:
 
 - `section.contact` — Email (`mailto:`), WhatsApp (`https://wa.me/...`), and
   Call (`tel:`) buttons.
 - `footer.site-footer` — quick links repeating the same destinations.
+- `section.packages#packages` — each order button repeats the WhatsApp number
+  with a prefilled package message.
 
-Replace all occurrences consistently. External links already include
+If the phone or WhatsApp number changes, search `index.html` for
+`23278194890` and update every occurrence (contact links, package order links,
+and the `tel:` link). External links already include
 `target="_blank" rel="noopener noreferrer"`; keep that pattern for new tabs.
 Update the `<title>`, meta description, and Open Graph tags at the top of
 `index.html` if the brand or messaging changes.
+
+### Package pricing & WhatsApp orders
+
+The pricing copy comes from `packages.md` and lives in
+`section.packages#packages` in `index.html`:
+
+- `.package-groups` holds one `.package-group` per collection — Pre-Wedding,
+  Wedding, and Naming Ceremony.
+- Each collection starts with a tagline and an `h3`, followed by a
+  `.package-grid` of `.package-card` articles. Three-package collections add
+  `.package-grid--three` so the cards fill the desktop row evenly.
+- A card contains its tier name (`h4`), the price (with the small `SLE` label
+  in `.package-currency`), an `Includes` label, a `.package-features` list, and
+  an `a.package-order` button pinned to the bottom of the card.
+
+Order links are ordinary static anchors, so they work without JavaScript and
+open the owner's WhatsApp chat (`https://wa.me/23278194890`) with the selected
+package already typed into the message. Each message follows this pattern:
+
+```text
+Hello A.J Captures, I would like to order the {Collection} {Tier} package ({SLE price}). Please let me know the next steps.
+```
+
+For example, the Wedding Premium button links to:
+
+```text
+https://wa.me/23278194890?text=Hello%20A.J%20Captures%2C%20I%20would%20like%20to%20order%20the%20Wedding%20Premium%20package%20%28SLE%2010%2C000%29.%20Please%20let%20me%20know%20the%20next%20steps.
+```
+
+When editing the section:
+
+1. Copy an existing `.package-card` inside the right collection, then update
+   the tier name, price, and `<li>` features.
+2. URL-encode the message in `href` (`encodeURIComponent(message)` in a browser
+   console works) and include the new collection, tier, and price. Keep
+   `target="_blank" rel="noopener noreferrer"` and the descriptive
+   `aria-label="Order the … package via WhatsApp"`.
+3. Styling lives in `assets/css/sections/packages.css`; layout overrides for
+   the 4 → 2 → 1 column grid live in `assets/css/responsive.css`.
+4. If you add a package, update the counts/packages assertions in
+   `tests/site.spec.js` at the same time.
+
+The Packages link lives in the shared `#site-menu` nav (desktop header and
+mobile drawer). If you add or reorder menu links, keep the `.nav-index`
+numbers and the drawer stagger delays in `layout/menu.css` in sync.
 
 ### Images
 
@@ -493,11 +555,11 @@ drawer:
 Page-level overrides live in `assets/css/responsive.css`; the mobile menu owns
 its own breakpoints in `assets/css/layout/menu.css`.
 
-| Breakpoint | What changes                                                                                                                                                                                                                                                                                    |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `≤ 980px`  | Showcase header stacks (title above controls); carousel card size and side-card spread tighten                                                                                                                                                                                                  |
-| `≤ 760px`  | Header switches to logo + hamburger (`responsive.css`) and the nav becomes the slide-in drawer (`menu.css`); hero photo goes full-width with bottom gradient and caption hidden; intro padding tightens; showcase cards shrink, hint text hidden; services grid becomes 2 columns; footer wraps |
-| `≤ 440px`  | Drawer narrows and tightens link metrics (`menu.css`); buttons and carousel controls shrink; header padding, hero type/spacing tighten; slide caption type reduces; service cards compact                                                                                                       |
+| Breakpoint | What changes                                                                                                                                                                                                                                                                                                                                |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `≤ 980px`  | Showcase header stacks (title above controls); carousel card size and side-card spread tighten; packages switch from 4 to 2 columns and tighten padding/type                                                                                                                                                                                |
+| `≤ 760px`  | Header switches to logo + hamburger (`responsive.css`) and the nav becomes the slide-in drawer (`menu.css`); hero photo goes full-width with bottom gradient and caption hidden; intro padding tightens; showcase cards shrink, hint text hidden; packages tighten spacing (still 2 columns); services grid becomes 2 columns; footer wraps |
+| `≤ 440px`  | Drawer narrows and tightens link metrics (`menu.css`); buttons and carousel controls shrink; header padding, hero type/spacing tighten; slide caption type reduces; packages switch to 1 column and cards compact; service cards compact                                                                                                    |
 
 Card sizing itself is fluid via `clamp()` and `min()` inside each media query,
 so intermediate widths scale smoothly.
@@ -586,7 +648,8 @@ Notes:
 ## Accessibility
 
 - **Landmarks & headings** — `header`, `nav[aria-label]`, `main`, labelled
-  sections, `footer`; one `h1` in the hero and sequential `h2` → `h3`.
+  sections, `footer`; one `h1` in the hero and sequential `h2` → `h3` (and
+  `h4` for package tiers) in the page flow.
 - **Carousel semantics** — `role="region"`, `aria-roledescription="carousel"`,
   each slide is `role="group"` with `aria-roledescription="slide"` and
   `aria-label="n of N"`. Inactive slides get `aria-hidden="true"`.
@@ -600,6 +663,10 @@ Notes:
 - **Pause control** — required for auto-moving content; the pause button can be
   reached by keyboard and toggles its label between "Pause slideshow" and
   "Play slideshow".
+- **Package cards** — each collection has a real `h3` and each tier an `h4`;
+  inclusion lists are semantic `<ul>`s; check marks are drawn in CSS so they
+  are not read aloud; every order link has a descriptive `aria-label` naming
+  the collection and tier and a visible `:focus-visible` outline.
 - **Reduced motion** — the OS setting disables autoplay, Ken Burns motion,
   ambient glow drift, hero drift, smooth scrolling, reveal transitions, and
   drawer stagger delays; content appears in its final state immediately.
@@ -660,16 +727,18 @@ starting point for another portfolio or landing page:
    `assets/css/base/base.css`, then swap the colours inside the dark gradients
    in `hero.css`, `showcase.css`, `contact.css`, and `layout/menu.css`.
 3. **Swap content in `index.html`** — replace headings, copy, contact links,
-   image paths, `srcset`/`sizes`, `width`/`height`, `alt` text, and carousel
-   captions. Update the `<title>`, meta description, Open Graph tags, and
-   favicon too.
+   package names/prices/inclusions and WhatsApp order links, image paths,
+   `srcset`/`sizes`, `width`/`height`, `alt` text, and carousel captions.
+   Update the `<title>`, meta description, Open Graph tags, and favicon too.
 4. **Remove sections you do not need** — delete the corresponding `<section>`
    markup, its CSS file, and its `@import` from `main.css`. For example,
    removing the carousel means dropping `showcase.css`, the showcase section,
-   and the `carousel.js` script tag; `reveal.js` still works independently for
-   any remaining `.reveal` elements. Replacing the header? Drop `menu.js`, the
-   `[data-menu-toggle]` button / scrim, and `layout/menu.css` (plus the mobile
-   header layout rule in `responsive.css`).
+   and the `carousel.js` script tag; removing packages means dropping
+   `packages.css`, the `#packages` section, and its `#packages` menu link.
+   `reveal.js` still works independently for any remaining `.reveal` elements.
+   Replacing the header? Drop `menu.js`, the `[data-menu-toggle]` button /
+   scrim, and `layout/menu.css` (plus the mobile header layout rule in
+   `responsive.css`).
 5. **Keep data hooks in sync** — if you reuse the carousel, keep every
    `data-carousel-*` attribute in the markup and add one `.progress-dot` per
    slide. If you rename CSS classes, update both the HTML and the selectors in
@@ -702,9 +771,10 @@ Targets current evergreen browsers (Chrome, Edge, Firefox, Safari):
   without it, focus cycling and the scrim still limit interaction)
 - `:focus-visible` (focus styling degrades to normal focus behaviour)
 
-Graceful degradation: without JavaScript the hero, intro, services, contact,
-footer, and first carousel slide are all still visible and readable; carousel
-navigation, scroll reveals, and the mobile drawer are enhancements.
+Graceful degradation: without JavaScript the hero, intro, packages, services,
+contact, footer, and first carousel slide are all still visible and readable,
+and package order links still open WhatsApp normally; carousel navigation,
+scroll reveals, and the mobile drawer are enhancements.
 
 ---
 

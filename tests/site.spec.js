@@ -86,8 +86,213 @@ test.describe("A.J Captures landing page", () => {
     );
     expect(overflow).toBe(0);
 
+    for (const anchor of ["#portfolio", "#packages", "#services", "#contact"]) {
+      await expect(nav.locator(`a[href="${anchor}"]`).first()).toBeVisible();
+    }
+    await expect(nav.locator('a[href="#packages"]')).toContainText("Packages");
+
+    await nav.locator('a[href="#packages"]').click();
+    await expect(page).toHaveURL(/#packages$/);
+    await expect(page.locator("#packages")).toBeInViewport();
+
     await nav.locator('a[href="#services"]').click();
     await expect(page).toHaveURL(/#services$/);
+  });
+
+  test("packages section lists every collection and orders via WhatsApp with package details", async ({
+    page,
+  }) => {
+    await gotoSite(page);
+    const packages = page.locator("#packages");
+    await expect(packages).toBeVisible();
+    await expect(packages.locator(".package-group")).toHaveCount(3);
+    await expect(packages.locator(".package-grid")).toHaveCount(3);
+    await expect(packages.locator(".package-group h3")).toHaveText([
+      "Pre-Wedding",
+      "Wedding",
+      "Naming Ceremony",
+    ]);
+    await expect(packages.locator(".package-card")).toHaveCount(11);
+    await expect(packages.locator(".package-order")).toHaveCount(11);
+
+    const cards = await packages.locator(".package-card").evaluateAll((items) =>
+      items.map((card) => {
+        const link = card.querySelector(".package-order");
+        const url = new URL(link.getAttribute("href"));
+        return {
+          name: card.querySelector("h4")?.textContent.trim(),
+          price: card.querySelector(".package-price")?.textContent.replace(/\s+/g, " ").trim(),
+          features: [...card.querySelectorAll(".package-features li")].map((item) =>
+            item.textContent.trim()
+          ),
+          label: link.getAttribute("aria-label"),
+          target: link.getAttribute("target"),
+          rel: link.getAttribute("rel"),
+          origin: url.origin,
+          pathname: url.pathname,
+          text: url.searchParams.get("text"),
+        };
+      })
+    );
+
+    const expected = [
+      {
+        category: "Pre-Wedding",
+        name: "Basic",
+        price: "SLE 1,500",
+        features: ["15 Edited Photos", "1 Medium Frame", "1 Reel Video", "Online Delivery"],
+      },
+      {
+        category: "Pre-Wedding",
+        name: "Standard",
+        price: "SLE 2,500",
+        features: [
+          "30 Edited Photos",
+          "1 Large Frame",
+          "2 Reel Videos",
+          "Creative Posing & Direction",
+          "Online Delivery",
+        ],
+      },
+      {
+        category: "Pre-Wedding",
+        name: "Premium",
+        price: "SLE 4,000",
+        features: [
+          "50 Edited Photos",
+          "2 Premium Frames",
+          "3 Reel Videos",
+          "Creative Concept & Posing Direction",
+          "Online Delivery",
+        ],
+      },
+      {
+        category: "Pre-Wedding",
+        name: "Luxury",
+        price: "SLE 6,000",
+        features: [
+          "70+ Edited Photos",
+          "2 Premium Frames",
+          "5 Reel Videos",
+          "Cinematic Pre-Wedding Highlight Video",
+          "Creative Concept Planning",
+          "Priority Delivery",
+        ],
+      },
+      {
+        category: "Wedding",
+        name: "Basic",
+        price: "SLE 4,000",
+        features: [
+          "Traditional Wedding Coverage",
+          "Photography",
+          "30 Edited Photos",
+          "1 Medium Frame",
+          "Online Delivery",
+        ],
+      },
+      {
+        category: "Wedding",
+        name: "Standard",
+        price: "SLE 6,000",
+        features: [
+          "Traditional Wedding Coverage",
+          "White Wedding Coverage",
+          "Photography",
+          "60 Edited Photos",
+          "1 Large Frame",
+          "2 Reel Videos",
+          "Online Delivery",
+        ],
+      },
+      {
+        category: "Wedding",
+        name: "Premium",
+        price: "SLE 10,000",
+        features: [
+          "Traditional Wedding Coverage",
+          "White Wedding Coverage",
+          "Photography & Videography",
+          "100 Edited Photos",
+          "2 Premium Frames",
+          "3 Reel Videos",
+          "Wedding Highlight Video",
+          "Online Delivery",
+        ],
+      },
+      {
+        category: "Wedding",
+        name: "Luxury",
+        price: "SLE 15,000",
+        features: [
+          "Traditional & White Wedding Coverage",
+          "Photography & Videography",
+          "Pre-Wedding Photoshoot",
+          "150 Edited Photos",
+          "2 Premium Frames",
+          "5 Reel Videos",
+          "Full Wedding Highlight Video",
+          "Wedding Invitation Design",
+          "Large Wedding Banner",
+          "Priority Delivery",
+        ],
+      },
+      {
+        category: "Naming Ceremony",
+        name: "Basic",
+        price: "SLE 1,500",
+        features: [
+          "Naming Ceremony Coverage",
+          "Photography",
+          "15 Edited Photos",
+          "1 Medium Frame",
+          "Online Delivery",
+        ],
+      },
+      {
+        category: "Naming Ceremony",
+        name: "Standard",
+        price: "SLE 2,500",
+        features: [
+          "Naming Ceremony Coverage",
+          "Photography",
+          "30 Edited Photos",
+          "1 Large Frame",
+          "1 Reel Video",
+          "Online Delivery",
+        ],
+      },
+      {
+        category: "Naming Ceremony",
+        name: "Premium",
+        price: "SLE 4,000",
+        features: [
+          "Full Naming Ceremony Coverage",
+          "Photography & Videography",
+          "50 Edited Photos",
+          "2 Premium Frames",
+          "2 Reel Videos",
+          "Highlight Video",
+          "Online Delivery",
+        ],
+      },
+    ];
+
+    expect(cards).toHaveLength(expected.length);
+    cards.forEach((card, index) => {
+      const spec = expected[index];
+      expect(card.name).toBe(spec.name);
+      expect(card.price).toBe(spec.price);
+      expect(card.features).toEqual(spec.features);
+      expect(card.label).toBe(`Order the ${spec.category} ${spec.name} package via WhatsApp`);
+      expect(card.target).toBe("_blank");
+      expect(card.rel).toBe("noopener noreferrer");
+      expect(card.origin).toBe("https://wa.me");
+      expect(card.pathname).toBe("/23278194890");
+      expect(card.text).toBe(
+        `Hello A.J Captures, I would like to order the ${spec.category} ${spec.name} package (${spec.price}). Please let me know the next steps.`
+      );
+    });
   });
 
   test("carousel navigates via buttons, dots and keyboard, and toggles pause", async ({ page }) => {
@@ -138,6 +343,8 @@ test.describe("mobile navigation drawer", () => {
     await expect(page.locator("main")).toHaveAttribute("inert", "");
     await expect(page.locator("footer")).toHaveAttribute("inert", "");
     await expect(nav.locator('a[href="#portfolio"]')).toBeFocused();
+    await expect(nav.locator('a[href="#packages"]')).toBeVisible();
+    await expect(nav.locator('a[href="#packages"]')).toContainText("Packages");
 
     // Tab focus cycles between the first link and the toggle.
     await page.keyboard.press("Shift+Tab");
@@ -187,6 +394,8 @@ test.describe("mobile navigation drawer", () => {
     const overflow = () =>
       page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(await overflow()).toBe(0);
+    await expect(page.locator("#packages .package-card")).toHaveCount(11);
+    await expect(page.locator(".package-order").first()).toBeVisible();
 
     await page.locator("[data-menu-toggle]").click();
     await expect(page.locator("#site-menu")).toBeVisible();
@@ -203,6 +412,13 @@ test.describe("no-JavaScript fallback", () => {
     await expect(page.locator("#site-menu")).toBeVisible();
     await expect(page.locator("[data-menu-toggle]")).toBeHidden();
     await expect(page.locator(".reveal").first()).toBeVisible();
+    await expect(page.locator("#packages .package-card")).toHaveCount(11);
+    await expect(page.locator(".package-order").first()).toHaveAttribute(
+      "href",
+      /^https:\/\/wa\.me\/23278194890\?text=/
+    );
+    await page.locator('#site-menu a[href="#packages"]').click();
+    await expect(page).toHaveURL(/#packages$/);
     await page.locator('#site-menu a[href="#services"]').click();
     await expect(page).toHaveURL(/#services$/);
   });

@@ -124,7 +124,7 @@ body.menu-open .menu-toggle-box span:last-child {
     display: inline-flex;
   }
 
-  /* No-JS fallback: keep the three links inline in the header */
+  /* No-JS fallback: keep the nav links inline in the header */
   html:not(.js) .main-nav {
     gap: 16px;
     font-size: 10px;
@@ -276,20 +276,24 @@ body.menu-open .menu-toggle-box span:last-child {
   }
 
   body.menu-open .main-nav > a:nth-of-type(2) {
-    animation-delay: 190ms;
+    animation-delay: 180ms;
   }
 
   body.menu-open .main-nav > a:nth-of-type(3) {
-    animation-delay: 260ms;
+    animation-delay: 240ms;
+  }
+
+  body.menu-open .main-nav > a:nth-of-type(4) {
+    animation-delay: 300ms;
   }
 
   body.menu-open .main-nav .nav-cta {
-    animation-delay: 330ms;
+    animation-delay: 360ms;
   }
 
   body.menu-open .main-nav .nav-footnote {
     animation: drawer-fade-in 600ms ease both;
-    animation-delay: 400ms;
+    animation-delay: 430ms;
   }
 
   /* Dim + blur the page behind the open drawer */
