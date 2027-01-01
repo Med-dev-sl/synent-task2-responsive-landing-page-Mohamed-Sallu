@@ -7,19 +7,18 @@ direct contact options. Built with hand-written HTML, CSS, and
 vanilla JavaScript — no framework or build step is needed at runtime. Optional
 dev-only npm tooling adds formatting, linting, validation, and browser tests.
 
-![Full-page preview of the A.J Captures landing page](docs/preview.jpg)
-
 ---
 
 ## Table of contents
 
 1. [About the project](#about-the-project)
-2. [Features](#features)
-3. [Tech stack](#tech-stack)
-4. [Project structure](#project-structure)
-5. [Getting started](#getting-started)
-6. [Page anatomy](#page-anatomy)
-7. [Customization guide](#customization-guide)
+2. [Screenshots](#screenshots)
+3. [Features](#features)
+4. [Tech stack](#tech-stack)
+5. [Project structure](#project-structure)
+6. [Getting started](#getting-started)
+7. [Page anatomy](#page-anatomy)
+8. [Customization guide](#customization-guide)
    - [Brand tokens & typography](#brand-tokens--typography)
    - [Editing text and contact links](#editing-text-and-contact-links)
    - [Package pricing & WhatsApp orders](#package-pricing--whatsapp-orders)
@@ -28,12 +27,12 @@ dev-only npm tooling adds formatting, linting, validation, and browser tests.
    - [Scroll reveal animations](#scroll-reveal-animations)
    - [Mobile navigation menu](#mobile-navigation-menu)
    - [Responsive breakpoints](#responsive-breakpoints)
-8. [JavaScript behavior](#javascript-behavior)
-9. [Code quality & testing](#code-quality--testing)
-10. [Accessibility](#accessibility)
-11. [Performance notes](#performance-notes)
-12. [Reusing this project](#reusing-this-project)
-13. [Browser support](#browser-support)
+9. [JavaScript behavior](#javascript-behavior)
+10. [Code quality & testing](#code-quality--testing)
+11. [Accessibility](#accessibility)
+12. [Performance notes](#performance-notes)
+13. [Reusing this project](#reusing-this-project)
+14. [Browser support](#browser-support)
 
 ---
 
@@ -53,6 +52,21 @@ editorial, analog-warm feel:
 
 The page is a static site. You can open `index.html` directly in a browser or
 serve the folder from any static host (GitHub Pages, Netlify, Vercel, S3, …).
+
+---
+
+## Screenshots
+
+Side-by-side responsive view of the hero at desktop and mobile widths:
+
+<p align="center">
+  <img src="docs/screenshots/desktop.jpg" alt="A.J Captures landing page hero on desktop at 1440 px" width="720" />
+  <img src="docs/screenshots/mobile.jpg" alt="A.J Captures landing page hero on mobile at 390 px" width="210" />
+</p>
+
+Full-page preview showing every section from hero to footer:
+
+![Full-page preview of the A.J Captures landing page](docs/preview.jpg)
 
 ---
 
@@ -136,7 +150,10 @@ Responsive_Landing_Page/
 ├── tests/
 │   └── site.spec.js               # Playwright smoke tests (desktop, mobile, no-JS)
 ├── docs/
-│   └── preview.jpg                # Compressed full-page preview used above
+│   ├── preview.jpg                # Compressed full-page preview used in Screenshots
+│   └── screenshots/
+│       ├── desktop.jpg            # 1440×900 desktop hero screenshot
+│       └── mobile.jpg             # 390×844 mobile hero screenshot
 └── assets/
     ├── css/
     │   ├── main.css               # Entry point — imports every stylesheet below
